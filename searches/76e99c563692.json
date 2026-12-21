@@ -1,0 +1,289 @@
+{
+ "id": "76e99c563692",
+ "query": {
+  "name": "Mazda CX-5",
+  "make": "Mazda",
+  "model": "CX-5",
+  "year": {
+   "min": 2017,
+   "max": 2021
+  },
+  "mileage_km": {
+   "min": null,
+   "max": 180000
+  },
+  "price_eur": {
+   "min": 9000,
+   "max": 15000
+  },
+  "fuel": [],
+  "gearbox": [
+   "automatic"
+  ],
+  "location": null,
+  "ro_location": {
+   "city": "timisoara",
+   "radius_km": 300
+  },
+  "sites": [
+   "autovit",
+   "olx_ro",
+   "publi24",
+   "autouncle_ro"
+  ],
+  "overrides": {
+   "mobile_de": {
+    "make_id": "16800",
+    "model_id": "33"
+   },
+   "autovit": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   },
+   "olx_ro": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   }
+  }
+ },
+ "created_at": "2026-12-21T13:02:21Z",
+ "updated_at": "2026-12-21T13:02:21Z",
+ "requested_at": "2026-12-21T13:02:21Z",
+ "links": [
+  {
+   "site": "autovit",
+   "name": "Autovit",
+   "url": "https://www.autovit.ro/autoturisme/mazda/cx-5/timisoara?search%5Bdist%5D=300&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_mileage%3Ato%5D=180000&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=15000&search%5Bfilter_enum_gearbox%5D=automatic&search%5Bfilter_enum_damaged%5D=0",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "olx_ro",
+   "name": "OLX.ro",
+   "url": "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/timisoara/?search%5Bfilter_enum_model%5D%5B0%5D=cx-5&search%5Bdist%5D=300&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=15000&search%5Bfilter_float_rulaj_pana%3Ato%5D=180000&currency=EUR&search%5Bfilter_enum_gearbox%5D%5B0%5D=automatic",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "publi24",
+   "name": "Publi24",
+   "url": "https://www.publi24.ro/anunturi/auto-moto/masini-second-hand/mazda/cx-5/?gearname=automata",
+   "notes": [
+    "set years, price and km on the site",
+    "pick the city on the site"
+   ],
+   "error": null
+  },
+  {
+   "site": "autouncle_ro",
+   "name": "AutoUncle.ro",
+   "url": "https://www.autouncle.ro/ro/masini-second-hand/Mazda/CX-5",
+   "notes": [
+    "set years, price and km on the site",
+    "pick the city on the site"
+   ],
+   "error": null
+  }
+ ],
+ "errors": {},
+ "listings": [
+  {
+   "source": "autovit",
+   "source_id": "7060926438",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd175-4x4-at-revolution-top-ID7HQWvi.html",
+   "title": "Mazda CX-5 CD175 4x4 AT Revolution Top",
+   "model": "CX-5",
+   "price_eur": 13500,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 120000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Cluj-Napoca, Cluj",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/30dlp281gic01-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "primul propriatar, stare perfecta de functionare",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 55,
+   "score_parts": [
+    "€450 below similar CX-5 cars in Romania (median €13,950) (+3)",
+    "~13,333 km per year (+7)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:02:21Z",
+   "last_seen": "2026-12-21T13:02:21Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:02:21Z",
+     "price_eur": 13500
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7058873021",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ID7HIjkF.html",
+   "title": "Mazda CX-5",
+   "model": "CX-5",
+   "price_eur": 12970,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 178000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Cluj-Napoca, Cluj",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/i5bb3a9emgt2-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX 5 \"Exclusive-Line\" AWD (4 X 4 ) Automata/ACC/Head-UP/Bose",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 52,
+   "score_parts": [
+    "€980 below similar CX-5 cars in Romania (median €13,950) (+7)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:02:21Z",
+   "last_seen": "2026-12-21T13:02:21Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:02:21Z",
+     "price_eur": 12970
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060975434",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ID7HR8gy.html",
+   "title": "Mazda CX-5",
+   "model": "CX-5",
+   "price_eur": 13950,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 172000,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 150,
+   "zip": null,
+   "city": "Satu Mare",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "Auto Parc Rol Cris",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/njt087svzvay1-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/7vnn88enitql3-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/5cesk850h3k11-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/4jvff49fqivq3-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/q0zf3ft7ahzq-AUTOVITRO/image;s=644x461"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 45,
+   "score_parts": [
+    "€450 above similar CX-5 cars in Romania (median €13,500) (-3)",
+    "~21,500 km per year (-2)",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:02:21Z",
+   "last_seen": "2026-12-21T13:02:21Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:02:21Z",
+     "price_eur": 13950
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060531101",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-skyactiv-d-184-scr-awd-aut-homura-ID7HPgFT.html",
+   "title": "Mazda CX-5 SKYACTIV-D 184 SCR AWD Aut. Homura",
+   "model": "CX-5",
+   "price_eur": 14000,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 145000,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 184,
+   "zip": null,
+   "city": "Dumbravita, Timis",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/kkb9v8zv80po-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX-5 2.2 Skyactiv-D AWD Automată 2018",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 43,
+   "score_parts": [
+    "€500 above similar CX-5 cars in Romania (median €13,500) (-4)",
+    "~18,125 km per year (+2)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:02:21Z",
+   "last_seen": "2026-12-21T13:02:21Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:02:21Z",
+     "price_eur": 14000
+    }
+   ]
+  }
+ ]
+}
