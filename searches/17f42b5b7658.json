@@ -1,0 +1,90 @@
+{
+ "id": "17f42b5b7658",
+ "query": {
+  "name": "Mazda CX-5",
+  "make": "Mazda",
+  "model": "CX-5",
+  "year": {
+   "min": 2017,
+   "max": 2021
+  },
+  "mileage_km": {
+   "min": null,
+   "max": 180000
+  },
+  "price_eur": {
+   "min": 9000,
+   "max": 15000
+  },
+  "fuel": [
+   "petrol"
+  ],
+  "gearbox": [
+   "automatic"
+  ],
+  "location": null,
+  "ro_location": {
+   "city": null,
+   "radius_km": 300
+  },
+  "sites": [
+   "autovit",
+   "olx_ro",
+   "publi24",
+   "autouncle_ro"
+  ],
+  "overrides": {
+   "mobile_de": {
+    "make_id": "16800",
+    "model_id": "33"
+   },
+   "autovit": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   },
+   "olx_ro": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   }
+  }
+ },
+ "created_at": "2026-12-21T13:04:22Z",
+ "updated_at": "2026-12-21T13:04:22Z",
+ "requested_at": "2026-12-21T13:04:22Z",
+ "links": [
+  {
+   "site": "autovit",
+   "name": "Autovit",
+   "url": "https://www.autovit.ro/autoturisme/mazda/cx-5?search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_mileage%3Ato%5D=180000&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=15000&search%5Bfilter_enum_fuel_type%5D%5B0%5D=petrol&search%5Bfilter_enum_gearbox%5D=automatic&search%5Bfilter_enum_damaged%5D=0",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "olx_ro",
+   "name": "OLX.ro",
+   "url": "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/?search%5Bfilter_enum_model%5D%5B0%5D=cx-5&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=15000&search%5Bfilter_float_rulaj_pana%3Ato%5D=180000&currency=EUR&search%5Bfilter_enum_petrol%5D%5B0%5D=petrol&search%5Bfilter_enum_gearbox%5D%5B0%5D=automatic",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "publi24",
+   "name": "Publi24",
+   "url": "https://www.publi24.ro/anunturi/auto-moto/masini-second-hand/mazda/cx-5/?carfueltype=benzina&gearname=automata",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  },
+  {
+   "site": "autouncle_ro",
+   "name": "AutoUncle.ro",
+   "url": "https://www.autouncle.ro/ro/masini-second-hand/Mazda/CX-5",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  }
+ ],
+ "errors": {},
+ "listings": []
+}
