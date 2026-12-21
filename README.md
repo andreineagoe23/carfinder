@@ -12,8 +12,8 @@ de-duplicated across sites and flagged for anything suspicious.
 | 🇩🇪 | [mobile.de](https://www.mobile.de) | Mostly dealers | Pre-filtered link (blocks automated reading) |
 | 🇩🇪 | [AutoScout24](https://www.autoscout24.de) | Mostly dealers, with a price rating | **Listings shown in the app** |
 | 🇩🇪 | [Kleinanzeigen](https://www.kleinanzeigen.de) | Mostly private | **Listings shown in the app** |
-| 🇷🇴 | [Autovit](https://www.autovit.ro) | Mostly dealers | **Listings shown in the app** |
-| 🇷🇴 | [OLX.ro](https://www.olx.ro) | Mostly private | Link: make, model, year and price (blocks automated reading) |
+| 🇷🇴 | [Autovit](https://www.autovit.ro) | Mostly dealers, with a price rating | **Listings shown in the app** |
+| 🇷🇴 | [OLX.ro](https://www.olx.ro) | Mostly private | **Listings shown in the app** |
 | 🇷🇴 | [Publi24](https://www.publi24.ro) | Private classifieds | Link: make, model and fuel (other URL filters are unreliable) |
 | 🇷🇴 | [AutoUncle.ro](https://www.autouncle.ro) | Collects Romanian ads and rates the price | Link: make and model |
 
@@ -21,11 +21,31 @@ Pick **Germany**, **Romania** or both:
 
 - **Germany:** search around a zip code.
 - **Romania:** search the whole country, or around one of the 41 county-seat cities
-  with a radius. The city and radius apply on Autovit; on the Romanian link-only sites
-  you pick the city yourself.
+  with a radius. The city and radius apply on Autovit and OLX; on Publi24 and AutoUncle
+  you pick the city yourself. A Romania-only search needs no German zip.
 
 Prices in lei are converted to euros at the day's ECB rate, and the card also shows the
 listed amount.
+
+What the Romanian side does:
+
+- **Right model on every site.** Autovit and OLX name models their own way (BMW "320" is
+  "Seria 3" on Autovit and `3-as-sorozat` on OLX; an Audi "A4" is four body styles). The
+  catalog stores each site's slugs, so a search never falls back to a guessed slug, which
+  those sites silently ignore and answer with every car of the make. A model a site
+  doesn't list shows as an error on that site instead.
+- **Autovit:** damaged cars are left out, as on AutoScout24. Cards show Autovit's own
+  price verdict (below / at / above market), price drops, up to five photos, the dealer's
+  name and the short description.
+- **OLX.ro:** VIN when the seller gives it, negotiable prices, whether the car is
+  registered in Romania yet, and all photos. Dealer ads that OLX copies from Autovit are
+  dropped when Autovit is searched too, and the other way round.
+- **Scoring:** Romanian cars are compared with Romanian cars only (and German with
+  German), because the two markets price differently. Damage words are read in Romanian
+  too (*avariat, accidentat, lovit, pentru piese, …*) without tripping on *neaccidentat*
+  or *nu a fost accidentată*; unregistered imports get a flag.
+- **Shortlist:** Romanian cars get a Romanian viewing checklist (talon and CIV, RAR
+  checks, leasing, contract, tax certificate, RCA).
 
 ## Shortlist for the viewing
 
@@ -116,6 +136,7 @@ uv run carfinder links mazda-cx3 --open     # open the pre-filtered search on ev
 uv run carfinder search mazda-cx3           # fetch, score and save to ./results
 uv run carfinder refresh                    # re-run every saved search
 uv run carfinder catalog                    # rebuild site/data/catalog.json (makes & models)
+uv run carfinder catalog --ro-only          # only refresh the Autovit/OLX slugs in it
 ```
 
 Profiles for the CLI live in [`profiles/`](profiles/) as YAML. See
@@ -134,10 +155,10 @@ site/                    static web app (GitHub Pages)
   js/links.js            per-site search URL builders (mirror of sites/*.py)
   js/github.js           GitHub API: start workflow, read results
   js/app.js              UI
-  data/catalog.json      makes/models with mobile.de IDs
+  data/catalog.json      makes/models with mobile.de IDs and Autovit/OLX slugs
 src/carfinder/
   sites/                 one module per marketplace: link builder + fetcher/parser
-  catalog.py             make/model catalog; guesses the model from ad titles
+  catalog.py             make/model catalog, Romanian slug matching; guesses the model from ad titles
   search.py              one run: fetch → dedupe → score → save
   dedupe.py, scoring.py, store.py, notify.py, catalog.py
   cli.py
@@ -156,7 +177,9 @@ This is a personal tool, kept to a human pace:
 - It identifies itself honestly in the User-Agent and doesn't try to get around bot
   protection.
 - It only requests paths that the sites' `robots.txt` allow.
-- mobile.de and OLX block automated access, so carfinder only links to them.
+- mobile.de and Publi24 block automated access, so carfinder only links to them.
+- OLX's robots.txt rules out its `/api/`; carfinder reads the ordinary result pages, and
+  doesn't store private sellers' names or phone numbers from descriptions.
 - Autovit's robots.txt rules out price parameters, so the price filter is applied
   after the page is fetched.
 

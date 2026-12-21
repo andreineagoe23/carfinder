@@ -14,7 +14,7 @@ from pydantic import ValidationError
 
 from carfinder import __version__
 from carfinder.cache import Cache, default_path
-from carfinder.catalog import build_catalog
+from carfinder.catalog import add_ro_slugs, autovit_taxonomy, build_catalog, compact, olx_taxonomy
 from carfinder.models import SearchProfile
 from carfinder.notify import send_telegram
 from carfinder.profiles import default_dir, list_profiles, load_profile
@@ -22,7 +22,7 @@ from carfinder.search import run_search
 from carfinder.sites import SITES, build_links
 from carfinder.store import SearchResult, Store
 
-app = typer.Typer(help="Search German used-car sites from one reusable profile.", no_args_is_help=True)
+app = typer.Typer(help="Search German and Romanian used-car sites from one reusable profile.", no_args_is_help=True)
 
 USER_AGENT = f"carfinder/{__version__} (personal car search tool)"
 
@@ -171,12 +171,28 @@ def delete(search_id: str, results_dir: ResultsDir = Path("results")) -> None:
 
 
 @app.command()
-def catalog(out: Path = Path("site/data/catalog.json")) -> None:
-    """Rebuild the make/model list used by the web UI (slow: one request per make)."""
-    with http_client() as client:
-        data = build_catalog(client)
+def catalog(
+    out: Path = Path("site/data/catalog.json"),
+    ro_only: Annotated[
+        bool, typer.Option("--ro-only", help="Keep the mobile.de part of OUT; only refresh Autovit/OLX slugs.")
+    ] = False,
+) -> None:
+    """Rebuild the make/model list used by the web UI (slow: one request per make and site)."""
+    with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=60, follow_redirects=True) as client:
+        if ro_only:
+            data = json.loads(out.read_text(encoding="utf-8"))
+        else:
+            data = build_catalog(client)
+        wanted = {compact(m["name"]) for m in data["makes"]}
+        data = add_ro_slugs(
+            data, {"autovit": autovit_taxonomy(client), "olx_ro": olx_taxonomy(client, only=wanted)}
+        )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    for site in ("autovit", "olx_ro"):
+        models = [m for make in data["makes"] if make[site] for m in make["models"]]
+        typer.echo(f"{site}: {sum(1 for m in data['makes'] if m[site])} makes, "
+                   f"{sum(1 for m in models if m.get(site))}/{len(models)} models matched")
     typer.echo(f"{len(data['makes'])} makes written to {out}")
 
 

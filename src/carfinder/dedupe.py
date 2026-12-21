@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import re
+
 from carfinder.models import Listing, SearchLink
 from carfinder.sites import SITES
 
 # Site order of preference for the listing we keep: richer data first.
-PREFERENCE = ["autoscout24", "autovit", "kleinanzeigen"]
+PREFERENCE = ["autoscout24", "autovit", "olx_ro", "kleinanzeigen"]
 
 
 def same_car(a: Listing, b: Listing) -> bool:
@@ -24,12 +26,13 @@ def same_car(a: Listing, b: Listing) -> bool:
         a.year == b.year
         and abs(a.mileage_km - b.mileage_km) <= 500
         and abs(a.price_eur - b.price_eur) <= 0.15 * max(a.price_eur, b.price_eur)
-        and (a.zip == b.zip or _town(a) == _town(b) != "")
+        and ((a.zip is not None and a.zip == b.zip) or _town(a) == _town(b) != "")
     )
 
 
 def _town(listing: Listing) -> str:
-    return (listing.city or "").lower().split(" ")[0]
+    """First word of the place: "Bobingen" from "Bobingen", "cluj-napoca" from "Cluj-Napoca, Cluj"."""
+    return re.split(r"[\s,]+", (listing.city or "").lower().strip())[0]
 
 
 def dedupe(listings: list[Listing]) -> list[Listing]:

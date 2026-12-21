@@ -12,14 +12,15 @@ price_eur: {min: 8000, max: 10000}
 fuel: [petrol]                    # petrol, diesel, hybrid, electric, lpg ([] = any)
 gearbox: []                       # manual, automatic ([] = any)
 
-location:                         # used by the German sites
+location:                         # used by the German sites (omit for a Romania-only search)
   zip: "93339"                    # Riedenburg
   country: DE
   radius_km: 200
 
 # Limit to some sites (omit = all):
 #   Germany: mobile_de, autoscout24, kleinanzeigen   (search around location.zip)
-#   Romania: autovit, olx_ro, publi24, autouncle_ro  (whole country)
+#   Romania: autovit, olx_ro, publi24, autouncle_ro  (whole country, or ro_location below)
+# ro_location: {city: cluj-napoca, radius_km: 100}   # city slugs: site/data/ro_cities.json
 # sites: [mobile_de, autoscout24]
 
 # Only needed if the automatic make/model lookup fails for a site:
@@ -27,3 +28,5 @@ location:                         # used by the German sites
 #   mobile_de: {make_id: "16800", model_id: "34"}
 #   autoscout24: {make_slug: mazda, model_slug: cx-3}
 #   kleinanzeigen: {make_slug: mazda, model_slug: cx_3, location_id: "6234"}
+#   autovit: {make_slug: bmw, model_slug: seria-3}      # several models: "a4,a4-avant"
+#   olx_ro: {make_slug: bmw, model_slug: 3-as-sorozat}

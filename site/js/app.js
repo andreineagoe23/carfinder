@@ -96,15 +96,22 @@ function readForm() {
     price_eur: { min: numberOrNull(f.price_min), max: numberOrNull(f.price_max) },
     fuel: checked("fuel"),
     gearbox: checked("gearbox"),
-    location: { zip: f.zip.value.trim(), country: "DE", radius_km: Number(f.radius.value) },
+    // The German zip only matters with Germany ticked; a Romania-only search needs none.
+    location:
+      countries.includes("DE") || /^\d{5}$/.test(f.zip.value.trim())
+        ? { zip: f.zip.value.trim(), country: "DE", radius_km: Number(f.radius.value) }
+        : null,
     ro_location: { city: f.ro_city.value || null, radius_km: Number(f.ro_radius.value) },
     sites: checked("site").filter((site) => countries.includes(SITES[site].country)),
     overrides: {},
   };
   const ids = mobileIds(q);
   if (ids) q.overrides.mobile_de = ids;
-  const location = state.kaLocations[q.location.zip];
+  const location = q.location && state.kaLocations[q.location.zip];
   if (location) q.overrides.kleinanzeigen = { location_id: location };
+  for (const [site, slugs] of Object.entries(roIds(q))) {
+    if (slugs && !slugs.error) q.overrides[site] = slugs;
+  }
   return q;
 }
 
@@ -117,8 +124,8 @@ function writeForm(q) {
   f.price_min.value = q.price_eur?.min ?? "";
   f.price_max.value = q.price_eur?.max ?? "";
   f.km_max.value = q.mileage_km?.max ?? "";
-  f.zip.value = q.location.zip;
-  f.radius.value = String(q.location.radius_km);
+  f.zip.value = q.location?.zip ?? "";
+  f.radius.value = String(q.location?.radius_km ?? 200);
   f.ro_city.value = q.ro_location?.city || "";
   f.ro_radius.value = String(q.ro_location?.radius_km ?? 100);
   const sites = q.sites?.length ? q.sites : Object.keys(SITES);
@@ -163,6 +170,27 @@ function mobileIds(q) {
   return model ? { make_id: String(make.mobile_de), model_id: String(model.mobile_de) } : null;
 }
 
+const RO_SITES = { autovit: "Autovit", olx_ro: "OLX.ro" };
+
+/**
+ * Autovit/OLX slugs from the catalog (mirror of carfinder.catalog.ro_slugs): per site
+ * { make_slug, model_slug }, { error } when the site doesn't list it, or null to guess.
+ */
+function roIds(q) {
+  const make = findMake(q.make);
+  return Object.fromEntries(
+    Object.entries(RO_SITES).map(([site, name]) => {
+      if (!make || make[site] === undefined) return [site, null];
+      if (make[site] === null) return [site, { error: `${q.make} isn't listed on ${name}` }];
+      if (!q.model) return [site, { make_slug: make[site], model_slug: "" }];
+      const model = make.models.find((m) => m.name === q.model);
+      if (!model || model[site] === undefined) return [site, null];
+      if (model[site] === null) return [site, { error: `${name} has no ${q.make} ${q.model} filter; search it on the site` }];
+      return [site, { make_slug: make[site], model_slug: model[site] }];
+    }),
+  );
+}
+
 /** Stable ID per search (ignores the display name and lookup overrides). */
 async function queryId(q) {
   const { name, overrides, ...rest } = q;
@@ -204,8 +232,9 @@ function renderLinks() {
   const links = q.sites.length
     ? buildLinks(q, {
         mobileIds: mobileIds(q),
-        kaLocationId: state.kaLocations[q.location.zip],
-        place: placeFor(q.location.zip),
+        kaLocationId: q.location && state.kaLocations[q.location.zip],
+        place: q.location && placeFor(q.location.zip),
+        roIds: roIds(q),
       })
     : [];
   const groups = Object.keys(COUNTRIES)
@@ -243,6 +272,7 @@ function learnKaLocation(result) {
   const link = result.links?.find((l) => l.site === "kleinanzeigen" && l.url);
   const match = link?.url.match(/\/c216l(\d+)r\d+/);
   if (!match) return;
+  if (!result.query.location) return;
   state.kaLocations[result.query.location.zip] = match[1];
   store.set("kaLocations", state.kaLocations);
 }
@@ -377,7 +407,8 @@ async function renderShortlist() {
         )
       : [el("p", { class: "muted empty" }, "Nothing here yet. Tap ☆ on a car in your results to add it.")]),
   );
-  $("#shortlist-checklist").replaceChildren(items.length ? checklist() : "");
+  const countries = [...new Set(items.map(({ listing }) => listing.country || "DE"))];
+  $("#shortlist-checklist").replaceChildren(...(items.length ? checklist(countries) : []));
 }
 
 let noteTimer;

@@ -7,6 +7,7 @@ import time
 import unicodedata
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from datetime import date
 from typing import ClassVar
 
 import httpx
@@ -16,6 +17,7 @@ from carfinder.models import Listing, Range, SearchLink, SearchProfile
 
 # Seconds to wait between result pages of the same site; keeps us a polite, human-paced client.
 PAGE_DELAY_S = 2.0
+RATES_API = "https://api.frankfurter.dev/v1/latest"
 
 
 def slugify(text: str, sep: str) -> str:
@@ -59,9 +61,13 @@ class Site(ABC):
         self.cache = cache
 
     def link(self, profile: SearchProfile) -> SearchLink:
-        ids = self.resolve(profile, profile.overrides.get(self.key, {}))
-        url, notes = self.build_url(profile, ids)
+        url, notes = self.build_url(profile, self.ids(profile))
         return SearchLink(site=self.key, name=self.name, url=url, notes=notes)
+
+    def ids(self, profile: SearchProfile) -> dict[str, str]:
+        if self.country == "DE" and profile.location is None:
+            raise LookupError("set a German zip code to search here")
+        return self.resolve(profile, profile.overrides.get(self.key, {}))
 
     def resolve(self, profile: SearchProfile, overrides: dict[str, str]) -> dict[str, str]:
         """Look up site-specific identifiers (IDs, slugs). Overrides win over lookups."""
@@ -73,18 +79,25 @@ class Site(ABC):
 
     def fetch(self, profile: SearchProfile, max_pages: int) -> list[Listing]:
         """Fetch result pages and return listings that really match the profile."""
-        ids = self.resolve(profile, profile.overrides.get(self.key, {}))
-        url = self.fetch_url(profile, ids)
+        url = self.fetch_url(profile, self.ids(profile))
         listings: list[Listing] = []
         for page in range(1, max_pages + 1):
             if page > 1:
                 time.sleep(PAGE_DELAY_S)
-            html = self.client.get(self.page_url(url, page)).raise_for_status().text
+            html = self.get(self.page_url(url, page))
             found, has_more = self.parse_page(html, profile)
             listings += found
             if not has_more:
                 break
         return [item for item in listings if matches(profile, item)]
+
+    def get(self, url: str) -> str:
+        """One result page; a slow page (OLX's are ~4 MB) gets one more try after a pause."""
+        try:
+            return self.client.get(url).raise_for_status().text
+        except httpx.TimeoutException:
+            time.sleep(PAGE_DELAY_S * 2)
+            return self.client.get(url).raise_for_status().text
 
     def fetch_url(self, profile: SearchProfile, ids: dict[str, str]) -> str:
         """URL the fetcher reads; differs from the link when robots.txt rules out some filters."""
@@ -96,6 +109,20 @@ class Site(ABC):
     def parse_page(self, html: str, profile: SearchProfile) -> tuple[list[Listing], bool]:
         """Return the listings on one result page and whether a next page exists."""
         raise NotImplementedError
+
+    def to_eur(self, amount: float, currency: str) -> int:
+        """Convert at the day's ECB rate (cached per day), e.g. lei on the Romanian sites."""
+        if currency == "EUR":
+            return round(amount)
+        rate = self.cache.get_or_fetch(
+            f"rate:{currency}:EUR:{date.today().isoformat()}",
+            lambda: str(
+                self.client.get(RATES_API, params={"base": currency, "symbols": "EUR"})
+                .raise_for_status()
+                .json()["rates"]["EUR"]
+            ),
+        )
+        return round(amount * float(rate))
 
 
 def matches(profile: SearchProfile, listing: Listing) -> bool:

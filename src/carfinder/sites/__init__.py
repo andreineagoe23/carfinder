@@ -11,7 +11,8 @@ from carfinder.sites.autovit import Autovit
 from carfinder.sites.base import Site
 from carfinder.sites.kleinanzeigen import Kleinanzeigen
 from carfinder.sites.mobile_de import MobileDe
-from carfinder.sites.romania_links import AutoUncleRo, Olx, Publi24
+from carfinder.sites.olx import Olx
+from carfinder.sites.romania_links import AutoUncleRo, Publi24
 
 SITES: dict[str, type[Site]] = {
     s.key: s for s in (MobileDe, AutoScout24, Kleinanzeigen, Autovit, Olx, Publi24, AutoUncleRo)

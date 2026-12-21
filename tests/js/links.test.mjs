@@ -90,18 +90,43 @@ test("Autovit", () => {
     "&search%5Bfilter_float_mileage%3Ato%5D=160000&search%5Bfilter_float_price%3Afrom%5D=8000" +
     "&search%5Bfilter_float_price%3Ato%5D=10000&search%5Bfilter_enum_fuel_type%5D%5B0%5D=petrol" +
     "&search%5Bfilter_enum_fuel_type%5D%5B1%5D=hybrid&search%5Bfilter_enum_fuel_type%5D%5B2%5D=plugin-hybrid" +
-    "&search%5Bfilter_enum_gearbox%5D=automatic";
+    "&search%5Bfilter_enum_gearbox%5D=automatic&search%5Bfilter_enum_damaged%5D=0";
   assert.equal(autovit(ro).url, `https://www.autovit.ro/autoturisme/mazda/cx-3${params}`);
   assert.equal(autovit(anyModel).url, `https://www.autovit.ro/autoturisme/mazda${params}`);
 });
 
-test("OLX.ro", () => {
+test("OLX.ro with every filter around a city", () => {
+  // Same URL as the Python builder (test_olx_url_has_every_filter).
+  const q = { ...ro, ro_location: { city: "cluj-napoca", radius_km: 60 } };
+  const link = olx(q);
   assert.equal(
-    olx(ro).url,
-    "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/?search%5Bfilter_enum_model%5D%5B0%5D=cx-3" +
+    link.url,
+    "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/cluj-napoca/" +
+      "?search%5Bfilter_enum_model%5D%5B0%5D=cx-3&search%5Bdist%5D=60" +
       "&search%5Bfilter_float_year%3Afrom%5D=2015&search%5Bfilter_float_year%3Ato%5D=2017" +
-      "&search%5Bfilter_float_price%3Afrom%5D=8000&search%5Bfilter_float_price%3Ato%5D=10000",
+      "&search%5Bfilter_float_price%3Afrom%5D=8000&search%5Bfilter_float_price%3Ato%5D=10000" +
+      "&search%5Bfilter_float_rulaj_pana%3Ato%5D=160000&currency=EUR" +
+      "&search%5Bfilter_enum_petrol%5D%5B0%5D=petrol&search%5Bfilter_enum_petrol%5D%5B1%5D=hybrid" +
+      "&search%5Bfilter_enum_petrol%5D%5B2%5D=plugin-hybrid&search%5Bfilter_enum_gearbox%5D%5B0%5D=automatic",
   );
+  assert.deepEqual(link.notes, []);
+});
+
+test("Romanian sites use catalog slugs, several models go in the query", () => {
+  const audi = { ...query, make: "Audi", model: "A4", fuel: [], price_eur: {} };
+  const ids = { make_slug: "audi", model_slug: "a4,a4-avant" };
+  const url = autovit(audi, ids).url;
+  assert.match(url, /^https:\/\/www\.autovit\.ro\/autoturisme\/audi\?search%5Bfilter_enum_model%5D%5B0%5D=a4&search%5Bfilter_enum_model%5D%5B1%5D=a4-avant&/);
+  assert.match(olx(audi, ids).url, /filter_enum_model%5D%5B1%5D=a4-avant/);
+  assert.equal(autovit(audi, { error: "nope" }).error, "nope");
+  assert.match(autovit({ ...query, make: "BMW", model: "320" }, { make_slug: "bmw", model_slug: "seria-3" }).url, /\/autoturisme\/bmw\/seria-3\?/);
+});
+
+test("Romania-only search needs no German zip", () => {
+  const links = buildLinks({ ...query, location: null, sites: ["autoscout24", "autovit", "olx_ro"] });
+  const bySite = Object.fromEntries(links.map((l) => [l.site, l]));
+  assert.match(bySite.autoscout24.error, /German zip/);
+  assert.ok(bySite.autovit.url && bySite.olx_ro.url);
 });
 
 test("Publi24 and AutoUncle.ro", () => {
@@ -121,7 +146,11 @@ test("Autovit around a Romanian city", () => {
   const q = { ...query, year: { min: 2015 }, mileage_km: {}, price_eur: {}, fuel: [], ro_location: { city: "cluj-napoca", radius_km: 60 } };
   const link = autovit(q);
   // Same URL as the Python builder for this query.
-  assert.equal(link.url, "https://www.autovit.ro/autoturisme/mazda/cx-3/cluj-napoca?search%5Bdist%5D=75&search%5Bfilter_float_year%3Afrom%5D=2015");
+  assert.equal(
+    link.url,
+    "https://www.autovit.ro/autoturisme/mazda/cx-3/cluj-napoca?search%5Bdist%5D=75&search%5Bfilter_float_year%3Afrom%5D=2015" +
+      "&search%5Bfilter_enum_damaged%5D=0",
+  );
   assert.deepEqual(link.notes, ["radius 60 km not offered, using 75 km"]);
-  assert.ok(olx(q).notes.includes("pick the city on the site"));
+  assert.ok(publi24(q).notes.includes("pick the city on the site"));
 });

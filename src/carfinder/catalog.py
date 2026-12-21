@@ -2,22 +2,31 @@
 
 mobile.de's lookup service is the most complete list and also gives the numeric IDs its
 search URLs need. Browsers can't call it directly (no CORS), so we bake it into a JSON file.
+
+The Romanian sites name models their own way: BMW "320" is "Seria 3" on Autovit, and its
+slug on OLX is "3-as-sorozat". Each make and model in the catalog also carries the slugs
+Autovit and OLX use (null when the site doesn't list it), so a search never falls back to a
+guessed slug, which those sites silently ignore and answer with every car of the make.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 import httpx
 
-from carfinder.sites.base import slugify
-from carfinder.sites.mobile_de import LOOKUP_API
+DEFAULT_PATH = Path(__file__).resolve().parents[2] / "site" / "data" / "catalog.json"
+RO_SITES = {"autovit": "Autovit", "olx_ro": "OLX.ro"}
 
 
 def build_catalog(client: httpx.Client, delay_s: float = 1.0) -> dict:
+    from carfinder.sites.mobile_de import LOOKUP_API
+
     makes = client.get(f"{LOOKUP_API}/makes/Car").raise_for_status().json()["makes"]
     catalog = []
     for make in sorted(makes, key=lambda m: m["n"].lower()):
@@ -36,23 +45,165 @@ def build_catalog(client: httpx.Client, delay_s: float = 1.0) -> dict:
     return {"generated": date.today().isoformat(), "makes": catalog}
 
 
-DEFAULT_PATH = Path(__file__).resolve().parents[2] / "site" / "data" / "catalog.json"
+# ---------- Romanian slugs
+
+# make label -> (make slug, {model label: model slug}); models None when they couldn't be read.
+Taxonomy = dict[str, tuple[str, dict[str, str] | None]]
 
 
-def model_names(make: str, path: Path = DEFAULT_PATH) -> list[str]:
-    """Model names for a make from the baked catalog (empty if the file isn't there)."""
-    if not path.exists():
-        return []
+def _get(client: httpx.Client, url: str, tries: int = 3) -> str:
+    for attempt in range(tries):
+        try:
+            return client.get(url).raise_for_status().text
+        except (httpx.TimeoutException, httpx.HTTPStatusError):
+            if attempt == tries - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
+def autovit_taxonomy(client: httpx.Client) -> Taxonomy:
+    """Every make and model Autovit knows: one result page carries the whole filter tree."""
+    from carfinder.sites.autovit import SEARCH_URL, urql_data
+
+    html = _get(client, SEARCH_URL)
+    states = next(d["filters"]["states"] for d in urql_data(html) if "filters" in d)
+    values = lambda state: [v for group in state.get("values") or [] for v in group["values"]]  # noqa: E731
+    makes = {v["id"]: v["name"] for s in states if s["filterId"] == "filter_enum_make" for v in values(s)}
+    models: dict[str, dict[str, str]] = {}
+    for state in states:
+        if state["filterId"] != "filter_enum_model":
+            continue
+        for condition in state.get("conditions") or []:
+            if condition["filterId"] == "filter_enum_make":
+                models[condition["value"]] = {v["name"].strip(): v["id"] for v in values(state)}
+    return {label: (slug, models.get(slug, {})) for slug, label in makes.items()}
+
+
+def olx_taxonomy(client: httpx.Client, delay_s: float = 1.0, only: set[str] | None = None) -> Taxonomy:
+    """OLX.ro makes are sub-categories; each make's page lists its models. `only`: make labels to read."""
+    from carfinder.sites.olx import SEARCH_URL, prerendered_state
+
+    state = prerendered_state(_get(client, f"{SEARCH_URL}/"))
+    categories = state["categories"]["list"]
+    cars = next(c for c in categories.values() if c.get("path") == SEARCH_URL.split("olx.ro/")[1])
+    taxonomy: Taxonomy = {}
+    for child in cars["children"]:
+        make = categories.get(str(child))
+        if not make or make["normalizedName"] == "diverse" or (only is not None and compact(make["name"]) not in only):
+            continue
+        time.sleep(delay_s)
+        try:
+            page = prerendered_state(_get(client, f"{SEARCH_URL}/{make['normalizedName']}/"))
+        except (httpx.HTTPError, LookupError):
+            taxonomy[make["name"]] = (make["normalizedName"], None)  # models left unmapped: guessed later
+            continue
+        filters = page["listing"]["listing"]["metaData"]["filters"]
+        options = next((f["values"] for f in filters if f["name"] == "filter_enum_model"), [])
+        taxonomy[make["name"]] = (make["normalizedName"], {o["label"].strip(): o["value"] for o in options})
+    return taxonomy
+
+
+def words(text: str) -> list[str]:
+    from carfinder.sites.base import slugify
+
+    return slugify(text, " ").split()
+
+
+def match_model(name: str, models: dict[str, str]) -> str | None:
+    """The Romanian slug(s) for a mobile.de model name, comma-separated; None if the site lacks it.
+
+    Exact name first ("CX-3", "A 180"), then German series names ("3er Reihe" and "320" are
+    "Seria 3"; "C-Klasse" and "C 220" are "C" or "C Class"), then every site model that
+    starts with the name (Audi "A4" is "A4 Limuzina", "A4 Avant", ...; Mercedes "A-Klasse"
+    is "A 140" ... "A 250"), then the longest site model whose words appear in the name
+    ("Passat Variant" -> "Passat", "T5 Multivan" -> "Multivan").
+    """
+    by_key = {compact(label): slug for label, slug in models.items()}
+    clean = re.sub(r"\s*\(alle\)|\s+andere$", "", name, flags=re.IGNORECASE)
+    candidates = [clean]
+    stem = words(clean)
+    if m := re.fullmatch(r"(\d)(?:er\b|\d\d\b).*", clean):
+        candidates.append(f"Seria {m[1]}")
+    if m := re.fullmatch(r"([A-Z]{1,3})(-Klasse| \d+.*)", clean):
+        candidates += [m[1], f"{m[1]} Class", f"Clasa {m[1]}"]
+        if m[2] == "-Klasse":
+            stem = [m[1].lower()]
+    for candidate in candidates:
+        if compact(candidate) in by_key:
+            return by_key[compact(candidate)]
+
+    family = [slug for label, slug in models.items() if words(label)[: len(stem)] == stem]
+    if stem and family:
+        return ",".join(dict.fromkeys(family))
+
+    best: tuple[int, int, str] | None = None
+    for label, slug in models.items():
+        label_words = words(label)
+        n = len(label_words)
+        if n and any(stem[i : i + n] == label_words for i in range(len(stem) - n + 1)):
+            rank = (n, len(compact(label)), slug)
+            best = max(best, rank) if best else rank
+    return best[2] if best else None
+
+
+def add_ro_slugs(catalog: dict, taxonomies: dict[str, Taxonomy]) -> dict:
+    """Write each site's make and model slugs into the catalog (None where the site lacks them)."""
+    for site, taxonomy in taxonomies.items():
+        by_make = {compact(label): entry for label, entry in taxonomy.items()}
+        for make in catalog["makes"]:
+            entry = by_make.get(compact(make["name"]))
+            make[site] = entry[0] if entry else None
+            for model in make["models"]:
+                if entry and entry[1] is None:
+                    model.pop(site, None)  # this make's models couldn't be read
+                else:
+                    model[site] = match_model(model["name"], entry[1]) if entry else None
+    return catalog
+
+
+@lru_cache(maxsize=4)
+def _load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"makes": []}
+
+
+def find_make(make: str, path: Path | None = None) -> dict | None:
     wanted = compact(make)
-    for entry in json.loads(path.read_text(encoding="utf-8"))["makes"]:
-        if compact(entry["name"]) == wanted:
-            return [m["name"] for m in entry["models"]]
-    return []
+    return next((m for m in _load(path or DEFAULT_PATH)["makes"] if compact(m["name"]) == wanted), None)
+
+
+def model_names(make: str, path: Path | None = None) -> list[str]:
+    """Model names for a make from the baked catalog (empty if the file isn't there)."""
+    entry = find_make(make, path)
+    return [m["name"] for m in entry["models"]] if entry else []
+
+
+def ro_slugs(make: str, model: str | None, site: str, path: Path | None = None) -> dict[str, str] | None:
+    """Autovit/OLX slugs for a search from the catalog.
+
+    None when the catalog has no slugs for this site (an older catalog): the caller guesses.
+    Raises LookupError when the site doesn't list the make or model, rather than searching
+    with a slug the site would ignore.
+    """
+    entry = find_make(make, path)
+    if entry is None or site not in entry:
+        return None
+    name = RO_SITES[site]
+    if entry[site] is None:
+        raise LookupError(f"{make} isn't listed on {name}")
+    if not model:
+        return {"make_slug": entry[site], "model_slug": ""}
+    found = next((m for m in entry["models"] if m["name"] == model), None)
+    if found is None or site not in found:
+        return None
+    if found[site] is None:
+        raise LookupError(f"{name} has no {make} {model} filter; search it on the site")
+    return {"make_slug": entry[site], "model_slug": found[site]}
 
 
 def compact(text: str) -> str:
     """Lowercase letters and digits only: "CX-3" and "cx3" both become "cx3"."""
-    return slugify(text, "-").replace("-", "")
+    return "".join(words(text))
 
 
 # Short names sellers use for a make in ad titles.
@@ -61,14 +212,14 @@ MAKE_ALIASES = {"volkswagen": ["vw"], "mercedes benz": ["mercedes", "mb"], "alfa
 
 def guess_model(title: str, make: str, models: list[str]) -> str | None:
     """Model named right after the make in an ad title, e.g. "Mazda CX3 2.0" -> "CX-3"."""
-    words = slugify(title, " ").split()
-    make_key = slugify(make, " ")
+    title_words = words(title)
+    make_key = " ".join(words(make))
     tokens = None
     for variant in [make_key, *MAKE_ALIASES.get(make_key, [])]:
         n = len(variant.split())
-        for i in range(len(words) - n + 1):
-            if words[i : i + n] == variant.split():
-                tokens = words[i + n : i + n + 3]
+        for i in range(len(title_words) - n + 1):
+            if title_words[i : i + n] == variant.split():
+                tokens = title_words[i + n : i + n + 3]
                 break
         if tokens is not None:
             break

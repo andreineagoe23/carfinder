@@ -111,7 +111,8 @@ def test_build_links_rejects_unknown_site(profile, cache):
 
 def test_any_model_links(profile, cache):
     from carfinder.sites.autovit import Autovit
-    from carfinder.sites.romania_links import AutoUncleRo, Olx, Publi24
+    from carfinder.sites.olx import Olx
+    from carfinder.sites.romania_links import AutoUncleRo, Publi24
 
     profile.model = None
     assert ("ms", "16800;;;") in query(MobileDe(fake_client(MOBILE_ROUTES), cache).link(profile).url)
@@ -143,6 +144,7 @@ def test_autovit_url(profile, cache):
         ("search[filter_enum_fuel_type][1]", "hybrid"),
         ("search[filter_enum_fuel_type][2]", "plugin-hybrid"),
         ("search[filter_enum_gearbox]", "automatic"),
+        ("search[filter_enum_damaged]", "0"),
     ]
 
 
@@ -164,3 +166,74 @@ def test_autovit_city_and_radius(profile, cache):
     assert urlsplit(link.url).path == "/autoturisme/mazda/cx-3/cluj-napoca"
     assert ("search[dist]", "75") in query(link.url)  # rounded up to the nearest radius Autovit offers
     assert link.notes == ["radius 60 km not offered, using 75 km"]
+
+
+def test_autovit_several_models_go_in_the_query(profile, cache):
+    from carfinder.sites.autovit import Autovit
+
+    profile.make, profile.model = "Audi", "A4"
+    profile.overrides = {"autovit": {"make_slug": "audi", "model_slug": "a4,a4-avant"}}
+    url = Autovit(None, cache).link(profile).url
+    assert urlsplit(url).path == "/autoturisme/audi"
+    assert query(url)[:2] == [("search[filter_enum_model][0]", "a4"), ("search[filter_enum_model][1]", "a4-avant")]
+
+
+def test_olx_url_has_every_filter(profile, cache):
+    from carfinder.models import RoLocation
+    from carfinder.sites.olx import Olx
+
+    profile.fuel = ["petrol", "hybrid"]
+    profile.gearbox = ["automatic"]
+    profile.ro_location = RoLocation(city="cluj-napoca", radius_km=60)
+    link = Olx(None, cache).link(profile)
+    assert urlsplit(link.url).path == "/auto-masini-moto-ambarcatiuni/autoturisme/mazda/cluj-napoca/"
+    assert query(link.url) == [
+        ("search[filter_enum_model][0]", "cx-3"),
+        ("search[dist]", "60"),  # OLX takes any radius
+        ("search[filter_float_year:from]", "2015"),
+        ("search[filter_float_year:to]", "2017"),
+        ("search[filter_float_price:from]", "8000"),
+        ("search[filter_float_price:to]", "10000"),
+        ("search[filter_float_rulaj_pana:to]", "160000"),
+        ("currency", "EUR"),
+        ("search[filter_enum_petrol][0]", "petrol"),
+        ("search[filter_enum_petrol][1]", "hybrid"),
+        ("search[filter_enum_petrol][2]", "plugin-hybrid"),
+        ("search[filter_enum_gearbox][0]", "automatic"),
+    ]
+    assert link.notes == []
+
+
+def test_romanian_sites_use_catalog_slugs(profile, cache, tmp_path, monkeypatch):
+    import json
+
+    from carfinder import catalog
+    from carfinder.sites.autovit import Autovit
+    from carfinder.sites.olx import Olx
+
+    path = tmp_path / "catalog.json"
+    path.write_text(json.dumps({"makes": [{
+        "name": "BMW", "mobile_de": 3500, "autovit": "bmw", "olx_ro": "bmw",
+        "models": [
+            {"name": "320", "mobile_de": 1, "autovit": "seria-3", "olx_ro": "3-as-sorozat"},
+            {"name": "ActiveHybrid 3", "mobile_de": 2, "autovit": None, "olx_ro": None},
+        ],
+    }]}))
+    monkeypatch.setattr(catalog, "DEFAULT_PATH", path)
+    profile.make, profile.model = "BMW", "320"
+    assert urlsplit(Autovit(None, cache).link(profile).url).path == "/autoturisme/bmw/seria-3"
+    assert ("search[filter_enum_model][0]", "3-as-sorozat") in query(Olx(None, cache).link(profile).url)
+
+    # A model the site doesn't list is an error, not a silent search of every BMW.
+    profile.model = "ActiveHybrid 3"
+    links = {link.site: link for link in build_links(profile, fake_client({}), cache, only=["autovit", "olx_ro"])}
+    assert "no BMW ActiveHybrid 3" in links["autovit"].error and links["olx_ro"].url is None
+
+
+def test_romania_only_search_needs_no_zip(cache):
+    from carfinder.models import SearchProfile
+
+    p = SearchProfile(make="Mazda", model="CX-3", sites=["autovit", "olx_ro", "autoscout24"])
+    links = {link.site: link for link in build_links(p, fake_client({}), cache)}
+    assert links["autovit"].url and links["olx_ro"].url
+    assert "German zip" in links["autoscout24"].error

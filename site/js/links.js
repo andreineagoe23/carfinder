@@ -9,7 +9,7 @@ export const SITES = {
   autoscout24: { name: "AutoScout24", country: "DE", fetches: true, note: "Mostly dealers, with a price rating" },
   kleinanzeigen: { name: "Kleinanzeigen", country: "DE", fetches: true, note: "Mostly private sellers — check carefully" },
   autovit: { name: "Autovit", country: "RO", fetches: true, note: "Biggest Romanian market, mostly dealers" },
-  olx_ro: { name: "OLX.ro", country: "RO", fetches: false, note: "Mostly private sellers — check carefully" },
+  olx_ro: { name: "OLX.ro", country: "RO", fetches: true, note: "Biggest Romanian classifieds, many private sellers — check carefully" },
   publi24: { name: "Publi24", country: "RO", fetches: false, note: "Classifieds, private sellers" },
   autouncle_ro: { name: "AutoUncle.ro", country: "RO", fetches: false, note: "Collects Romanian ads and rates the price" },
 };
@@ -173,7 +173,19 @@ export function kleinanzeigen(q, locationId) {
   return { url: `${KA.url}/s-autos/${segments.join("/")}`, notes };
 }
 
-// ---------- Romania (whole country)
+// ---------- Romania (whole country, or around a city)
+
+// ids: { make_slug, model_slug } from the catalog (model_slug may list several models,
+// comma-separated), { error } when the site doesn't list the make or model, or null to
+// guess from the names (older catalog). The sites ignore a model slug they don't know.
+function roIds(q, ids) {
+  if (ids?.error) return ids;
+  return ids || { make_slug: slugify(q.make, "-"), model_slug: q.model ? slugify(q.model, "-") : "" };
+}
+
+function modelList(ids) {
+  return ids.model_slug.split(",").filter(Boolean);
+}
 
 const AUTOVIT_FUELS = {
   petrol: ["petrol"],
@@ -189,12 +201,17 @@ function roCityNotes(q) {
   return q.ro_location?.city ? ["pick the city on the site"] : [];
 }
 
-export function autovit(q) {
+export function autovit(q, catalogIds) {
+  const ids = roIds(q, catalogIds);
+  if (ids.error) return { error: ids.error };
   const city = q.ro_location?.city || null;
-  const path = ["https://www.autovit.ro/autoturisme", slugify(q.make, "-"), q.model ? slugify(q.model, "-") : null, city]
+  const models = modelList(ids);
+  // One model goes in the path; several (Audi A4 Limuzina + Avant + ...) go in the query.
+  const path = ["https://www.autovit.ro/autoturisme", ids.make_slug, models.length === 1 ? models[0] : null, city]
     .filter(Boolean)
     .join("/");
   const params = new URLSearchParams();
+  if (models.length > 1) models.forEach((m, i) => params.append(`search[filter_enum_model][${i}]`, m));
   const notes = [];
   if (city) {
     const [radius, note] = snapRadius(q.ro_location.radius_km, AUTOVIT_RADII);
@@ -204,16 +221,25 @@ export function autovit(q) {
   addRanges(params, [["year", q.year], ["mileage", q.mileage_km], ["price", q.price_eur]]);
   (q.fuel || []).flatMap((f) => AUTOVIT_FUELS[f]).forEach((v, i) => params.append(`search[filter_enum_fuel_type][${i}]`, v));
   if (q.gearbox?.length === 1) params.append("search[filter_enum_gearbox]", q.gearbox[0]);
+  params.append("search[filter_enum_damaged]", "0"); // no damaged cars
   return { url: withQuery(path, params), notes };
 }
 
-export function olx(q) {
-  const path = `https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/${slugify(q.make, "-")}/`;
+const OLX_FUELS = { ...AUTOVIT_FUELS, lpg: ["lpg"] };
+
+export function olx(q, catalogIds) {
+  const ids = roIds(q, catalogIds);
+  if (ids.error) return { error: ids.error };
+  const city = q.ro_location?.city || null;
+  const path = `${["https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme", ids.make_slug, city].filter(Boolean).join("/")}/`;
   const params = new URLSearchParams();
-  if (q.model) params.append("search[filter_enum_model][0]", slugify(q.model, "-"));
-  addRanges(params, [["year", q.year], ["price", q.price_eur]]);
-  const notes = q.fuel?.length || q.gearbox?.length || q.mileage_km?.max != null ? ["set fuel, gearbox and km on the site"] : [];
-  return { url: withQuery(path, params), notes: [...notes, ...roCityNotes(q)] };
+  modelList(ids).forEach((m, i) => params.append(`search[filter_enum_model][${i}]`, m));
+  if (city) params.append("search[dist]", String(q.ro_location.radius_km));
+  addRanges(params, [["year", q.year], ["price", q.price_eur], ["rulaj_pana", q.mileage_km]]);
+  if (q.price_eur?.min != null || q.price_eur?.max != null) params.append("currency", "EUR");
+  (q.fuel || []).flatMap((f) => OLX_FUELS[f]).forEach((v, i) => params.append(`search[filter_enum_petrol][${i}]`, v));
+  if (q.gearbox?.length === 1) params.append("search[filter_enum_gearbox][0]", q.gearbox[0]);
+  return { url: withQuery(path, params), notes: [] };
 }
 
 const PUBLI24_FUELS = { petrol: "benzina", diesel: "diesel" };
@@ -233,16 +259,23 @@ export function autoUncleRo(q) {
   return { url: parts.join("/"), notes: ["set years, price and km on the site", ...roCityNotes(q)] };
 }
 
-export function buildLinks(q, { mobileIds, kaLocationId, place } = {}) {
+// roIds: { autovit, olx_ro } catalog slugs, see roIds() above.
+export function buildLinks(q, { mobileIds, kaLocationId, place, roIds = {} } = {}) {
   const builders = {
     mobile_de: () => mobileDe(q, mobileIds, place),
     autoscout24: () => autoScout24(q),
     kleinanzeigen: () => kleinanzeigen(q, kaLocationId),
-    autovit: () => autovit(q),
-    olx_ro: () => olx(q),
+    autovit: () => autovit(q, roIds.autovit),
+    olx_ro: () => olx(q, roIds.olx_ro),
     publi24: () => publi24(q),
     autouncle_ro: () => autoUncleRo(q),
   };
   const keys = q.sites?.length ? q.sites : Object.keys(SITES);
-  return keys.filter((site) => builders[site]).map((site) => ({ site, ...SITES[site], ...builders[site]() }));
+  return keys
+    .filter((site) => builders[site])
+    .map((site) => ({
+      site,
+      ...SITES[site],
+      ...(SITES[site].country === "DE" && !q.location ? { error: "set a German zip code to search here" } : builders[site]()),
+    }));
 }

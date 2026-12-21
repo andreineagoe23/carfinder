@@ -9,6 +9,10 @@ const PRICE_LABELS = {
   "fair-price": ["Fair price", "ok"],
   "somewhat-expensive": ["A bit pricey", "warn"],
   expensive: ["Expensive", "bad"],
+  // Autovit
+  "below-market": ["Below market", "good"],
+  "in-market": ["Market price", "ok"],
+  "above-market": ["Above market", "warn"],
 };
 
 export function specsLine(l) {
@@ -99,7 +103,7 @@ export function card(l, opts = {}) {
         opts.isNew ? el("span", { class: "badge new" }, "NEW") : null,
         label ? el("span", { class: `badge ${label[1]}` }, label[0]) : null,
         l.seller_type ? el("span", { class: "badge" }, l.seller_type === "dealer" ? "Dealer" : "Private") : null,
-        l.negotiable ? el("span", { class: "badge" }, "VB") : null,
+        l.negotiable ? el("span", { class: "badge", title: "Price is negotiable" }, l.country === "DE" ? "VB" : "Negotiable") : null,
       ),
       el("h3", {}, el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.title)),
       el(
@@ -113,6 +117,8 @@ export function card(l, opts = {}) {
         ? el("p", { class: "muted small" }, `Listed at ${num.format(l.listed_price)} ${l.listed_currency === "RON" ? "lei" : l.listed_currency}`)
         : null,
       el("p", { class: "specs" }, specsLine(l)),
+      l.summary ? el("p", { class: "summary small", title: l.summary }, l.summary) : null,
+      l.vin ? el("p", { class: "muted small" }, "VIN ", el("code", {}, l.vin)) : null,
       el("p", { class: "muted small" }, placeLine(l), l.seller_name ? ` · ${l.seller_name}` : ""),
       l.flags?.length ? el("ul", { class: "flags" }, l.flags.map((f) => el("li", {}, f))) : null,
       l.also_on?.length

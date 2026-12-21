@@ -78,7 +78,7 @@ class SearchProfile(BaseModel):
     price_eur: Range = Range()
     fuel: list[Fuel] = []
     gearbox: list[Gearbox] = []
-    location: Location
+    location: Location | None = None  # needed only for the German sites
     ro_location: RoLocation = RoLocation()
     sites: list[str] | None = None
     overrides: dict[str, dict[str, str]] = {}
@@ -92,7 +92,9 @@ class SearchProfile(BaseModel):
     def _safe_overrides(self) -> SearchProfile:
         for site, values in self.overrides.items():
             for key, value in values.items():
-                if not (key.isidentifier() and len(value) <= 40 and value.replace("-", "").replace("_", "").isalnum()):
+                # Slugs, or a comma-separated list of them (several Romanian models for one name).
+                plain = value.replace("-", "").replace("_", "").replace(",", "")
+                if not (key.isidentifier() and len(value) <= 300 and plain.isalnum()):
                     raise ValueError(f"invalid override {site}.{key}={value!r}")
         return self
 
@@ -114,7 +116,7 @@ class SearchProfile(BaseModel):
             f"€{self.price_eur.label()}",
             "/".join(self.fuel) or "any fuel",
             "/".join(self.gearbox) or "any gearbox",
-            f"DE: {self.location.radius_km} km around {self.location.zip}",
+            f"DE: {self.location.radius_km} km around {self.location.zip}" if self.location else "DE: no zip",
             f"RO: {self.ro_location.radius_km} km around {self.ro_location.city}"
             if self.ro_location.city
             else "RO: whole country",
@@ -151,7 +153,7 @@ class Listing(BaseModel):
     listed_currency: str | None = None
     old_price_eur: int | None = None
     negotiable: bool = False
-    price_label: str | None = None  # the site's own rating, e.g. AutoScout24 "good-price"
+    price_label: str | None = None  # the site's own rating, e.g. AutoScout24 "good-price", Autovit "below-market"
     mileage_km: int | None = None
     year: int | None = None
     first_registration: str | None = None  # "MM/YYYY"
@@ -164,6 +166,9 @@ class Listing(BaseModel):
     seller_type: Literal["dealer", "private"] | None = None
     seller_name: str | None = None
     images: list[str] = []
+    summary: str | None = None  # the seller's short description, e.g. "Garantie 12 luni, primul proprietar"
+    vin: str | None = None
+    registered: bool | None = None  # False: not registered in the listing's country yet (an import)
     # Filled in after fetching:
     also_on: list[SearchLink] = []
     score: int | None = None

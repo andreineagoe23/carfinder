@@ -190,5 +190,52 @@ def test_all_models_search_reads_more_pages(profile, cache, tmp_path, monkeypatc
 def test_score_explains_itself():
     listings = [car(source_id=str(i), price=10_000) for i in range(4)] + [car(source_id="deal", price=9000, seller_type="dealer")]
     deal = next(x for x in score(listings, today=date(2026, 10, 1)) if x.source_id == "deal")
-    assert any("€1,000 below similar CX-3 cars" in p for p in deal.score_parts)
+    assert any("€1,000 below similar CX-3 cars in Germany" in p for p in deal.score_parts)
     assert any(p.startswith("Dealer") for p in deal.score_parts)
+
+
+def test_damage_words_respect_negation():
+    from carfinder.scoring import damage_word
+
+    assert damage_word("Mazda CX-3 Unfallwagen") == "Unfall"
+    assert damage_word("Mazda CX-3 unfallfrei, scheckheftgepflegt") is None
+    assert damage_word("Mazda CX-3 avariata fata") == "avariata"
+    assert damage_word("Vand pentru piese") == "pentru piese"
+    assert damage_word("Mazda CX-3 neaccidentata, nelovita") is None
+    assert damage_word("Nu a fost accidentata, fara defecte") is None
+    assert damage_word("Fără accident. Usor lovita pe usa") == "lovita"
+
+
+def test_score_romanian_listing():
+    damaged = car("olx_ro", "d", country="RO", title="Mazda CX-3", summary="Lovita usor in bara", registered=False)
+    [scored] = score([damaged], today=date(2026, 10, 1))
+    assert any("Description mentions “Lovita”" in f for f in scored.flags)
+    assert any("Not registered in Romania" in f for f in scored.flags)
+
+    rated = car("autovit", "r", country="RO", price_label="below-market", seller_type="dealer")
+    [scored] = score([rated], today=date(2026, 10, 1))
+    assert any("below market" in p for p in scored.score_parts)
+    assert any(p.startswith("Dealer: sold with a legal warranty") for p in scored.score_parts)
+
+
+def test_market_price_compares_within_one_country():
+    german = [car(source_id=f"de{i}", price=9000) for i in range(4)]
+    romanian = car("autovit", "ro", country="RO", price=11_000)
+    scored = next(x for x in score([*german, romanian], today=date(2026, 10, 1)) if x.source_id == "ro")
+    assert not any("above similar" in p for p in scored.score_parts)  # not compared with German prices
+
+
+def test_dedupe_romanian_cars_need_the_same_town():
+    a = car("autovit", "a", country="RO", zip=None, city="Cluj-Napoca, Cluj")
+    b = car("olx_ro", "b", country="RO", zip=None, city="Cluj-Napoca, Cluj", price=8800)
+    c = car("olx_ro", "c", country="RO", zip=None, city="Iasi, Iasi")
+    kept = dedupe([c, b, a])
+    assert {x.source_id for x in kept} == {"a", "c"}
+    assert kept[0].source == "autovit" and kept[0].also_on[0].name == "OLX.ro"
+
+
+def test_implausibly_low_mileage_is_flagged_not_rewarded():
+    typo = car("olx_ro", "t", country="RO", km=250, year=2016)
+    [scored] = score([typo], today=date(2026, 10, 1))
+    assert any("probably a typo" in f for f in scored.flags)
+    assert not any("km per year" in p for p in scored.score_parts)
