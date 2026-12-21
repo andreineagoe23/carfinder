@@ -1,43 +1,43 @@
 [
  {
-  "id": "80d2df7716de",
+  "id": "694cc7d913c9",
   "name": "Mazda CX-5",
-  "summary": "Mazda CX-5 · year 2017–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T13:07:24Z",
-  "count": 2,
-  "new_count": 2
- },
- {
-  "id": "2678bdae30ca",
-  "name": "Mazda CX-5",
-  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–16,500 · any fuel · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T13:05:32Z",
-  "count": 16,
-  "new_count": 16
- },
- {
-  "id": "4894c66ea80e",
-  "name": "Mazda CX-5",
-  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–16,500 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T13:04:56Z",
-  "count": 0,
+  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–15,000 · any fuel · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-21T13:10:43Z",
+  "count": 13,
   "new_count": 0
  },
  {
   "id": "17f42b5b7658",
   "name": "Mazda CX-5",
   "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–15,000 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T13:04:22Z",
+  "updated_at": "2026-12-21T13:10:40Z",
   "count": 0,
   "new_count": 0
  },
  {
-  "id": "694cc7d913c9",
+  "id": "4894c66ea80e",
   "name": "Mazda CX-5",
-  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–15,000 · any fuel · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T13:03:16Z",
-  "count": 13,
-  "new_count": 13
+  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–16,500 · petrol · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-21T13:10:38Z",
+  "count": 0,
+  "new_count": 0
+ },
+ {
+  "id": "2678bdae30ca",
+  "name": "Mazda CX-5",
+  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–16,500 · any fuel · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-21T13:10:35Z",
+  "count": 16,
+  "new_count": 0
+ },
+ {
+  "id": "80d2df7716de",
+  "name": "Mazda CX-5",
+  "summary": "Mazda CX-5 · year 2017–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-21T13:10:32Z",
+  "count": 2,
+  "new_count": 0
  },
  {
   "id": "76e99c563692",
