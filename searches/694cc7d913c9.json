@@ -1,0 +1,734 @@
+{
+ "id": "694cc7d913c9",
+ "query": {
+  "name": "Mazda CX-5",
+  "make": "Mazda",
+  "model": "CX-5",
+  "year": {
+   "min": 2017,
+   "max": 2021
+  },
+  "mileage_km": {
+   "min": null,
+   "max": 180000
+  },
+  "price_eur": {
+   "min": 9000,
+   "max": 15000
+  },
+  "fuel": [],
+  "gearbox": [
+   "automatic"
+  ],
+  "location": null,
+  "ro_location": {
+   "city": null,
+   "radius_km": 300
+  },
+  "sites": [
+   "autovit",
+   "olx_ro",
+   "publi24",
+   "autouncle_ro"
+  ],
+  "overrides": {
+   "mobile_de": {
+    "make_id": "16800",
+    "model_id": "33"
+   },
+   "autovit": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   },
+   "olx_ro": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   }
+  }
+ },
+ "created_at": "2026-12-21T13:03:16Z",
+ "updated_at": "2026-12-21T13:03:16Z",
+ "requested_at": "2026-12-21T13:03:16Z",
+ "links": [
+  {
+   "site": "autovit",
+   "name": "Autovit",
+   "url": "https://www.autovit.ro/autoturisme/mazda/cx-5?search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_mileage%3Ato%5D=180000&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=15000&search%5Bfilter_enum_gearbox%5D=automatic&search%5Bfilter_enum_damaged%5D=0",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "olx_ro",
+   "name": "OLX.ro",
+   "url": "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/?search%5Bfilter_enum_model%5D%5B0%5D=cx-5&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=15000&search%5Bfilter_float_rulaj_pana%3Ato%5D=180000&currency=EUR&search%5Bfilter_enum_gearbox%5D%5B0%5D=automatic",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "publi24",
+   "name": "Publi24",
+   "url": "https://www.publi24.ro/anunturi/auto-moto/masini-second-hand/mazda/cx-5/?gearname=automata",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  },
+  {
+   "site": "autouncle_ro",
+   "name": "AutoUncle.ro",
+   "url": "https://www.autouncle.ro/ro/masini-second-hand/Mazda/CX-5",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  }
+ ],
+ "errors": {},
+ "listings": [
+  {
+   "source": "autovit",
+   "source_id": "7060946378",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd175-4x4-at-revolution-top-ID7HR0HU.html",
+   "title": "Mazda CX-5 CD175 4x4 AT Revolution Top",
+   "model": "CX-5",
+   "price_eur": 13000,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "below-market",
+   "mileage_km": 102718,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Constanta",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/kixhjpzcc8br1-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX-5 2.2 Diesel 4x4 BOSE HUD 102.718 km Proprietar PJ",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 66,
+   "score_parts": [
+    "€975 below similar CX-5 cars in Romania (median €13,975) (+7)",
+    "~11,413 km per year (+9)",
+    "Site rates it “below market” (+10)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 13000
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060978157",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd150-4x4-at-revolution-ID7HR8Yt.html",
+   "title": "Mazda CX-5 CD150 4x4 AT Revolution",
+   "model": "CX-5",
+   "price_eur": 13860,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 79583,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 150,
+   "zip": null,
+   "city": "Iasi",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "SELECT LEASING",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/1neh0oefz20t3-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 62,
+   "score_parts": [
+    "€115 below similar CX-5 cars in Romania (median €13,975) (+1)",
+    "~8,843 km per year (+11)",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 13860
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060841556",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-skyactiv-d-150-drive-exclusive-line-ID7HQzre.html",
+   "title": "Mazda CX-5 SKYACTIV-D 150 Drive Exclusive-Line",
+   "model": "CX-5",
+   "price_eur": 14500,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "below-market",
+   "mileage_km": 115110,
+   "year": 2020,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 150,
+   "zip": null,
+   "city": "Bucuresti",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "Ecomasini",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/mfjp3dwhz43m-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX-5 Kuro Edition 4x2 – 2020 – 115.110 km",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 56,
+   "score_parts": [
+    "Too few similar cars in this search (same country) to compare the price",
+    "~19,185 km per year (+1)",
+    "Site rates it “below market” (+10)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14500
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060926438",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd175-4x4-at-revolution-top-ID7HQWvi.html",
+   "title": "Mazda CX-5 CD175 4x4 AT Revolution Top",
+   "model": "CX-5",
+   "price_eur": 13500,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 120000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Cluj-Napoca, Cluj",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/30dlp281gic01-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "primul propriatar, stare perfecta de functionare",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 55,
+   "score_parts": [
+    "€475 below similar CX-5 cars in Romania (median €13,975) (+3)",
+    "~13,333 km per year (+7)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 13500
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060820750",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-skyactiv-d-150-scr-awd-aut-exclusive-line-ID7HQu1E.html",
+   "title": "Mazda CX-5 SKYACTIV-D 150 SCR AWD Aut. Exclusive-Line",
+   "model": "CX-5",
+   "price_eur": 14400,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "below-market",
+   "mileage_km": 127270,
+   "year": 2020,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 150,
+   "zip": null,
+   "city": "Bragadiru, Ilfov",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "LVN BROTHERS AUTOMOBILE",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/16t92tm03p6k-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Impecabila",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 54,
+   "score_parts": [
+    "Too few similar cars in this search (same country) to compare the price",
+    "~21,212 km per year (-1)",
+    "Site rates it “below market” (+10)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14400
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7058873021",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ID7HIjkF.html",
+   "title": "Mazda CX-5",
+   "model": "CX-5",
+   "price_eur": 12970,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 178000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Cluj-Napoca, Cluj",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/i5bb3a9emgt2-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX 5 \"Exclusive-Line\" AWD (4 X 4 ) Automata/ACC/Head-UP/Bose",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 52,
+   "score_parts": [
+    "€1,005 below similar CX-5 cars in Romania (median €13,975) (+7)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 12970
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060975434",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ID7HR8gy.html",
+   "title": "Mazda CX-5",
+   "model": "CX-5",
+   "price_eur": 13950,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 172000,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 150,
+   "zip": null,
+   "city": "Satu Mare",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "Auto Parc Rol Cris",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/njt087svzvay1-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/7vnn88enitql3-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/5cesk850h3k11-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/4jvff49fqivq3-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/q0zf3ft7ahzq-AUTOVITRO/image;s=644x461"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 48,
+   "score_parts": [
+    "~21,500 km per year (-2)",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 13950
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060994210",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-2-2-skyactiv-d-awd-aut-sports-line-ID7HRd9o.html",
+   "title": "Mazda CX-5 2.2 SKYACTIV-D AWD Aut. Sports-Line",
+   "model": "CX-5",
+   "price_eur": 14000,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 132000,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Targoviste, Dambovita",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/ry3khyjdn2mq-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX-5 2.2D 175CP AWD Automată | Piele, BOSE, Hayon elec. | 2018",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 48,
+   "score_parts": [
+    "€95 above similar CX-5 cars in Romania (median €13,905) (-1)",
+    "~16,500 km per year (+4)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14000
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060531101",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-skyactiv-d-184-scr-awd-aut-homura-ID7HPgFT.html",
+   "title": "Mazda CX-5 SKYACTIV-D 184 SCR AWD Aut. Homura",
+   "model": "CX-5",
+   "price_eur": 14000,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 145000,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 184,
+   "zip": null,
+   "city": "Dumbravita, Timis",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/kkb9v8zv80po-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX-5 2.2 Skyactiv-D AWD Automată 2018",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 46,
+   "score_parts": [
+    "€95 above similar CX-5 cars in Romania (median €13,905) (-1)",
+    "~18,125 km per year (+2)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14000
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060976466",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd175-4x4-at-revolution-top-ID7HR8xc.html",
+   "title": "Mazda CX-5 CD175 4x4 AT Revolution Top",
+   "model": "CX-5",
+   "price_eur": 14900,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 121000,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Bucuresti",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/qfby0vpgo8za1-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": "Mazda CX-5 Revolution Top · 2018 · 2.2 diesel 175 CP · AWD · Automată",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 43,
+   "score_parts": [
+    "€995 above similar CX-5 cars in Romania (median €13,905) (-7)",
+    "~15,125 km per year (+5)",
+    "Site rates it “in market” (+5)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14900
+    }
+   ]
+  },
+  {
+   "source": "olx_ro",
+   "source_id": "312556476",
+   "country": "RO",
+   "url": "https://www.olx.ro/d/oferta/mazda-cx-5-IDl9sdu.html",
+   "title": "Mazda cx 5 ………….",
+   "model": "CX-5",
+   "price_eur": 13500,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": null,
+   "mileage_km": 180000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 184,
+   "zip": null,
+   "city": "Videle, Teleorman",
+   "distance_km": null,
+   "seller_type": "private",
+   "seller_name": null,
+   "images": [
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/m8nctxnz988v-RO/image;s=640x480",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/9746wwbkjig12-RO/image;s=640x480",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/wczbrvmwr6wm2-RO/image;s=640x480",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/yp1se5rpaacv2-RO/image;s=640x480",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/n1e9ltecefz82-RO/image;s=640x480",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/bq85pyruic9e-RO/image;s=640x480",
+    "https://frankfurt.apollo.olxcdn.com:443/v1/files/3y054xhe16lh2-RO/image;s=640x480"
+   ],
+   "summary": "Vând mazda cx5 km 180000 reali Motorizare 2,2 diesel An-2017 Motor 2,2 diesel 5 uși Culoare: gri Emisii CO₂: 143 g/km Climatizare automată pe două zone Head-up…",
+   "vin": "Jmzkf6w1a00648276",
+   "registered": true,
+   "also_on": [],
+   "score": 43,
+   "score_parts": [
+    "€475 below similar CX-5 cars in Romania (median €13,975) (+3)"
+   ],
+   "flags": [
+    "Private seller: usually sold without warranty"
+   ],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 13500
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7056832320",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-skyactiv-d-184-aut-awd-scr-sports-line-ID7HzKs8.html",
+   "title": "Mazda CX-5 SKYACTIV-D 184 Aut. AWD SCR Sports-Line",
+   "model": "CX-5",
+   "price_eur": 14990,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 172498,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 184,
+   "zip": null,
+   "city": "Suceava",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "AUTODEL",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/wcheua7b27602-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/dj8wwdkzdimy1-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/9jo05u0neww02-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/xpv51ygx25sw1-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/o984542w69lm2-AUTOVITRO/image;s=644x461"
+   ],
+   "summary": "2.2 Skyactiv-D AWD Aut. \"Sports-Line\" / Garantie /Posibilitate Leasing",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 41,
+   "score_parts": [
+    "€1,085 above similar CX-5 cars in Romania (median €13,905) (-8)",
+    "~21,562 km per year (-2)",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14990
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7055989149",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-skyactiv-d-175-drive-awd-sports-line-ID7Hvd6B.html",
+   "title": "Mazda CX-5 SKYACTIV-D 175 Drive AWD Sports-Line",
+   "model": "CX-5",
+   "price_eur": 14990,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "above-market",
+   "mileage_km": 141788,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 175,
+   "zip": null,
+   "city": "Suceava",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "AUTODEL",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/u17egvkh11cx2-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/n1zazbu6ag4h2-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/0l1k58gv9v2h2-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/ggud4hxo6wqs1-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/w58g5cse64ik3-AUTOVITRO/image;s=644x461"
+   ],
+   "summary": "2.2d 4x4 \"Sports-Line\" / Garantie / Posibilitate Leasing",
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 36,
+   "score_parts": [
+    "€1,085 above similar CX-5 cars in Romania (median €13,905) (-8)",
+    "~15,754 km per year (+4)",
+    "Site rates it “above market” (-5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:03:16Z",
+   "last_seen": "2026-12-21T13:03:16Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:03:16Z",
+     "price_eur": 14990
+    }
+   ]
+  }
+ ]
+}
