@@ -1,0 +1,189 @@
+{
+ "id": "80d2df7716de",
+ "query": {
+  "name": "Mazda CX-5",
+  "make": "Mazda",
+  "model": "CX-5",
+  "year": {
+   "min": 2017,
+   "max": 2021
+  },
+  "mileage_km": {
+   "min": null,
+   "max": 185000
+  },
+  "price_eur": {
+   "min": 9000,
+   "max": 17000
+  },
+  "fuel": [
+   "petrol"
+  ],
+  "gearbox": [
+   "automatic"
+  ],
+  "location": null,
+  "ro_location": {
+   "city": null,
+   "radius_km": 300
+  },
+  "sites": [
+   "autovit",
+   "olx_ro",
+   "publi24",
+   "autouncle_ro"
+  ],
+  "overrides": {
+   "mobile_de": {
+    "make_id": "16800",
+    "model_id": "33"
+   },
+   "autovit": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   },
+   "olx_ro": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   }
+  }
+ },
+ "created_at": "2026-12-21T13:07:24Z",
+ "updated_at": "2026-12-21T13:07:24Z",
+ "requested_at": "2026-12-21T13:07:24Z",
+ "links": [
+  {
+   "site": "autovit",
+   "name": "Autovit",
+   "url": "https://www.autovit.ro/autoturisme/mazda/cx-5?search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_mileage%3Ato%5D=185000&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=17000&search%5Bfilter_enum_fuel_type%5D%5B0%5D=petrol&search%5Bfilter_enum_gearbox%5D=automatic&search%5Bfilter_enum_damaged%5D=0",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "olx_ro",
+   "name": "OLX.ro",
+   "url": "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/?search%5Bfilter_enum_model%5D%5B0%5D=cx-5&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2021&search%5Bfilter_float_price%3Afrom%5D=9000&search%5Bfilter_float_price%3Ato%5D=17000&search%5Bfilter_float_rulaj_pana%3Ato%5D=185000&currency=EUR&search%5Bfilter_enum_petrol%5D%5B0%5D=petrol&search%5Bfilter_enum_gearbox%5D%5B0%5D=automatic",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "publi24",
+   "name": "Publi24",
+   "url": "https://www.publi24.ro/anunturi/auto-moto/masini-second-hand/mazda/cx-5/?carfueltype=benzina&gearname=automata",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  },
+  {
+   "site": "autouncle_ro",
+   "name": "AutoUncle.ro",
+   "url": "https://www.autouncle.ro/ro/masini-second-hand/Mazda/CX-5",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  }
+ ],
+ "errors": {},
+ "listings": [
+  {
+   "source": "autovit",
+   "source_id": "7060975868",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-g194-4x4-at-revolution-ID7HR8ny.html",
+   "title": "Mazda CX-5 G194 4x4 AT Revolution",
+   "model": "CX-5",
+   "price_eur": 14900,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 184000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": 194,
+   "zip": null,
+   "city": "Cluj-Napoca, Cluj",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "PROMOTORS CLUJ",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/evkt1ezhqo13-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 50,
+   "score_parts": [
+    "Too few similar cars in this search (same country) to compare the price",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:07:24Z",
+   "last_seen": "2026-12-21T13:07:24Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:07:24Z",
+     "price_eur": 14900
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060921650",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ID7HQUh4.html",
+   "title": "Mazda CX-5",
+   "model": "CX-5",
+   "price_eur": 16990,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 161506,
+   "year": 2018,
+   "first_registration": null,
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": 165,
+   "zip": null,
+   "city": "Otopeni, Ilfov",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "SABAUTO",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/ic1jc97x0vio-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/xvlolzgb5oo7-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/sp01c6k8ogv7-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/uaxuyjm68bhj1-AUTOVITRO/image;s=644x461",
+    "https://ireland.apollo.olxcdn.com/v1/files/8vwxy2zp9rll3-AUTOVITRO/image;s=644x461"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 50,
+   "score_parts": [
+    "Too few similar cars in this search (same country) to compare the price",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-21T13:07:24Z",
+   "last_seen": "2026-12-21T13:07:24Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:07:24Z",
+     "price_eur": 16990
+    }
+   ]
+  }
+ ]
+}
