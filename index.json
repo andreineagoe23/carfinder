@@ -1,33 +1,9 @@
 [
  {
-  "id": "1319cf1e2c35",
-  "name": "Toyota RAV 4",
-  "summary": "Toyota RAV 4 · year 2016–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-22T09:01:18Z",
-  "count": 2,
-  "new_count": 2
- },
- {
-  "id": "4f3faa65abf3",
-  "name": "Mazda CX-5",
-  "summary": "Mazda CX-5 · year 2016–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-22T09:00:28Z",
-  "count": 3,
-  "new_count": 0
- },
- {
-  "id": "17f42b5b7658",
-  "name": "Mazda CX-5",
-  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–15,000 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T23:38:37Z",
-  "count": 0,
-  "new_count": 0
- },
- {
   "id": "4894c66ea80e",
   "name": "Mazda CX-5",
   "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–16,500 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T23:38:35Z",
+  "updated_at": "2026-12-22T12:48:06Z",
   "count": 0,
   "new_count": 0
  },
@@ -35,7 +11,7 @@
   "id": "2678bdae30ca",
   "name": "Mazda CX-5",
   "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–16,500 · any fuel · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T23:38:30Z",
+  "updated_at": "2026-12-22T12:48:01Z",
   "count": 16,
   "new_count": 0
  },
@@ -43,8 +19,32 @@
   "id": "80d2df7716de",
   "name": "Mazda CX-5",
   "summary": "Mazda CX-5 · year 2017–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
-  "updated_at": "2026-12-21T23:38:28Z",
+  "updated_at": "2026-12-22T12:47:59Z",
   "count": 2,
+  "new_count": 0
+ },
+ {
+  "id": "4f3faa65abf3",
+  "name": "Mazda CX-5",
+  "summary": "Mazda CX-5 · year 2016–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-22T12:47:56Z",
+  "count": 3,
+  "new_count": 0
+ },
+ {
+  "id": "1319cf1e2c35",
+  "name": "Toyota RAV 4",
+  "summary": "Toyota RAV 4 · year 2016–2021 · ≤185,000 km · €9,000–17,000 · petrol · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-22T12:47:53Z",
+  "count": 3,
+  "new_count": 1
+ },
+ {
+  "id": "17f42b5b7658",
+  "name": "Mazda CX-5",
+  "summary": "Mazda CX-5 · year 2017–2021 · ≤180,000 km · €9,000–15,000 · petrol · automatic · DE: no zip · RO: whole country",
+  "updated_at": "2026-12-21T23:38:37Z",
+  "count": 0,
   "new_count": 0
  },
  {
