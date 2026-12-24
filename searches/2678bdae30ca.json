@@ -47,7 +47,7 @@
   }
  },
  "created_at": "2026-12-21T13:05:32Z",
- "updated_at": "2026-12-23T21:58:59Z",
+ "updated_at": "2026-12-24T12:35:36Z",
  "requested_at": "2026-12-21T13:05:32Z",
  "links": [
   {
@@ -85,6 +85,60 @@
  ],
  "errors": {},
  "listings": [
+  {
+   "source": "autovit",
+   "source_id": "7060978157",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd150-4x4-at-revolution-ID7HR8Yt.html",
+   "title": "Mazda CX-5 CD150 4x4 AT Revolution",
+   "model": "CX-5",
+   "price_eur": 12860,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "below-market",
+   "mileage_km": 79583,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "diesel",
+   "gearbox": "automatic",
+   "power_hp": 150,
+   "zip": null,
+   "city": "Iasi",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "SELECT LEASING",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/1neh0oefz20t3-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 74,
+   "score_parts": [
+    "€1,140 below similar CX-5 cars in Romania (median €14,000) (+8)",
+    "~8,843 km per year (+11)",
+    "Site rates it “below market” (+10)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [
+    "Price dropped since first seen (€13,860)"
+   ],
+   "first_seen": "2026-12-21T13:05:32Z",
+   "last_seen": "2026-12-24T12:35:36Z",
+   "price_history": [
+    {
+     "at": "2026-12-21T13:05:32Z",
+     "price_eur": 13860
+    },
+    {
+     "at": "2026-12-24T12:35:36Z",
+     "price_eur": 12860
+    }
+   ]
+  },
   {
    "source": "autovit",
    "source_id": "7060946378",
@@ -126,59 +180,11 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
      "price_eur": 13000
-    }
-   ]
-  },
-  {
-   "source": "autovit",
-   "source_id": "7060978157",
-   "country": "RO",
-   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-cd150-4x4-at-revolution-ID7HR8Yt.html",
-   "title": "Mazda CX-5 CD150 4x4 AT Revolution",
-   "model": "CX-5",
-   "price_eur": 13860,
-   "listed_price": null,
-   "listed_currency": null,
-   "old_price_eur": null,
-   "negotiable": false,
-   "price_label": "in-market",
-   "mileage_km": 79583,
-   "year": 2017,
-   "first_registration": null,
-   "fuel": "diesel",
-   "gearbox": "automatic",
-   "power_hp": 150,
-   "zip": null,
-   "city": "Iasi",
-   "distance_km": null,
-   "seller_type": "dealer",
-   "seller_name": "SELECT LEASING",
-   "images": [
-    "https://ireland.apollo.olxcdn.com/v1/files/1neh0oefz20t3-AUTOVITRO/image;s=640x480"
-   ],
-   "summary": null,
-   "vin": null,
-   "registered": null,
-   "also_on": [],
-   "score": 62,
-   "score_parts": [
-    "€140 below similar CX-5 cars in Romania (median €14,000) (+1)",
-    "~8,843 km per year (+11)",
-    "Site rates it “in market” (+5)",
-    "Dealer: sold with a legal warranty (+5)"
-   ],
-   "flags": [],
-   "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
-   "price_history": [
-    {
-     "at": "2026-12-21T13:05:32Z",
-     "price_eur": 13860
     }
    ]
   },
@@ -222,7 +228,7 @@
    ],
    "flags": [],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -271,7 +277,7 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -319,59 +325,11 @@
    ],
    "flags": [],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
      "price_eur": 14400
-    }
-   ]
-  },
-  {
-   "source": "autovit",
-   "source_id": "7058873021",
-   "country": "RO",
-   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ID7HIjkF.html",
-   "title": "Mazda CX-5",
-   "model": "CX-5",
-   "price_eur": 12970,
-   "listed_price": null,
-   "listed_currency": null,
-   "old_price_eur": null,
-   "negotiable": false,
-   "price_label": "in-market",
-   "mileage_km": 178000,
-   "year": 2017,
-   "first_registration": null,
-   "fuel": "diesel",
-   "gearbox": "automatic",
-   "power_hp": 175,
-   "zip": null,
-   "city": "Cluj-Napoca, Cluj",
-   "distance_km": null,
-   "seller_type": "private",
-   "seller_name": null,
-   "images": [
-    "https://ireland.apollo.olxcdn.com/v1/files/i5bb3a9emgt2-AUTOVITRO/image;s=640x480"
-   ],
-   "summary": "Mazda CX 5 \"Exclusive-Line\" AWD (4 X 4 ) Automata/ACC/Head-UP/Bose",
-   "vin": null,
-   "registered": null,
-   "also_on": [],
-   "score": 53,
-   "score_parts": [
-    "€1,030 below similar CX-5 cars in Romania (median €14,000) (+7)",
-    "Site rates it “in market” (+5)"
-   ],
-   "flags": [
-    "Private seller: usually sold without warranty"
-   ],
-   "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
-   "price_history": [
-    {
-     "at": "2026-12-21T13:05:32Z",
-     "price_eur": 12970
     }
    ]
   },
@@ -418,7 +376,7 @@
    ],
    "flags": [],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -466,7 +424,7 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -514,7 +472,7 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -567,7 +525,7 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -608,7 +566,7 @@
    "also_on": [],
    "score": 43,
    "score_parts": [
-    "€925 above similar CX-5 cars in Romania (median €13,975) (-7)",
+    "€900 above similar CX-5 cars in Romania (median €14,000) (-6)",
     "~15,125 km per year (+5)",
     "Site rates it “in market” (+5)"
    ],
@@ -616,7 +574,7 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -661,14 +619,14 @@
    "also_on": [],
    "score": 41,
    "score_parts": [
-    "€1,015 above similar CX-5 cars in Romania (median €13,975) (-7)",
+    "€990 above similar CX-5 cars in Romania (median €14,000) (-7)",
     "~21,562 km per year (-2)",
     "Site rates it “in market” (+5)",
     "Dealer: sold with a legal warranty (+5)"
    ],
    "flags": [],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -724,7 +682,7 @@
     "Not registered in Romania yet: budget for the RAR check and registration"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -769,14 +727,14 @@
    "also_on": [],
    "score": 37,
    "score_parts": [
-    "€1,015 above similar CX-5 cars in Romania (median €13,975) (-7)",
+    "€990 above similar CX-5 cars in Romania (median €14,000) (-7)",
     "~15,754 km per year (+4)",
     "Site rates it “above market” (-5)",
     "Dealer: sold with a legal warranty (+5)"
    ],
    "flags": [],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -824,14 +782,14 @@
    "also_on": [],
    "score": 28,
    "score_parts": [
-    "€2,525 above similar CX-5 cars in Romania (median €13,975) (-18)",
+    "€2,500 above similar CX-5 cars in Romania (median €14,000) (-18)",
     "~14,375 km per year (+6)"
    ],
    "flags": [
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
@@ -872,7 +830,7 @@
    "also_on": [],
    "score": 21,
    "score_parts": [
-    "€1,825 above similar CX-5 cars in Romania (median €13,975) (-13)",
+    "€1,800 above similar CX-5 cars in Romania (median €14,000) (-13)",
     "~21,328 km per year (-1)",
     "Site rates it “above market” (-5)"
    ],
@@ -880,7 +838,7 @@
     "Private seller: usually sold without warranty"
    ],
    "first_seen": "2026-12-21T13:05:32Z",
-   "last_seen": "2026-12-23T21:58:59Z",
+   "last_seen": "2026-12-24T12:35:36Z",
    "price_history": [
     {
      "at": "2026-12-21T13:05:32Z",
