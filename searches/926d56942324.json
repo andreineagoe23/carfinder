@@ -1,0 +1,396 @@
+{
+ "id": "926d56942324",
+ "query": {
+  "name": "Mazda CX-5",
+  "make": "Mazda",
+  "model": "CX-5",
+  "year": {
+   "min": 2017,
+   "max": 2060
+  },
+  "mileage_km": {
+   "min": null,
+   "max": 250000
+  },
+  "price_eur": {
+   "min": 8000,
+   "max": 17000
+  },
+  "fuel": [
+   "petrol"
+  ],
+  "gearbox": [
+   "automatic"
+  ],
+  "location": {
+   "zip": "80331",
+   "country": "DE",
+   "radius_km": 150
+  },
+  "ro_location": {
+   "city": null,
+   "radius_km": 100
+  },
+  "sites": [
+   "mobile_de",
+   "autoscout24",
+   "kleinanzeigen",
+   "autovit",
+   "olx_ro",
+   "publi24",
+   "autouncle_ro"
+  ],
+  "overrides": {
+   "mobile_de": {
+    "make_id": "16800",
+    "model_id": "33"
+   },
+   "autovit": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   },
+   "olx_ro": {
+    "make_slug": "mazda",
+    "model_slug": "cx-5"
+   }
+  }
+ },
+ "created_at": "2026-12-29T16:49:54Z",
+ "updated_at": "2026-12-29T16:49:54Z",
+ "requested_at": "2026-12-29T16:49:54Z",
+ "links": [
+  {
+   "site": "mobile_de",
+   "name": "mobile.de",
+   "url": "https://suchen.mobile.de/fahrzeuge/search.html?isSearchRequest=true&s=Car&vc=Car&dam=false&ms=16800%3B33%3B%3B&fr=2017%3A2060&ml=%3A250000&p=8000%3A17000&ft=PETROL&tr=AUTOMATIC_GEAR&cn=DE&ll=48.1345%2C11.571&rd=150&gn=M%C3%BCnchen%2C+Bayern",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "autoscout24",
+   "name": "AutoScout24",
+   "url": "https://www.autoscout24.de/lst/mazda/cx-5?atype=C&cy=D&damaged_listing=exclude&ustate=N%2CU&sort=standard&desc=0&fregfrom=2017&fregto=2060&kmto=250000&pricefrom=8000&priceto=17000&fuel=B&gear=A&zip=80331&zipr=150",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "kleinanzeigen",
+   "name": "Kleinanzeigen",
+   "url": "https://www.kleinanzeigen.de/s-autos/80331/preis:8000:17000/c216l6443r150+autos.ez_i:2017%2C2060+autos.fuel_s:benzin+autos.km_i:%2C250000+autos.marke_s:mazda+autos.model_s:cx_5+autos.shift_s:automatik",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "autovit",
+   "name": "Autovit",
+   "url": "https://www.autovit.ro/autoturisme/mazda?search%5Bfilter_enum_model%5D%5B0%5D=cx-5&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2060&search%5Bfilter_float_mileage%3Ato%5D=250000&search%5Bfilter_float_price%3Afrom%5D=8000&search%5Bfilter_float_price%3Ato%5D=17000&search%5Bfilter_enum_fuel_type%5D%5B0%5D=petrol&search%5Bfilter_enum_gearbox%5D=automatic&search%5Bfilter_enum_damaged%5D=0",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "olx_ro",
+   "name": "OLX.ro",
+   "url": "https://www.olx.ro/auto-masini-moto-ambarcatiuni/autoturisme/mazda/?search%5Bfilter_enum_model%5D%5B0%5D=cx-5&search%5Bfilter_float_year%3Afrom%5D=2017&search%5Bfilter_float_year%3Ato%5D=2060&search%5Bfilter_float_price%3Afrom%5D=8000&search%5Bfilter_float_price%3Ato%5D=17000&search%5Bfilter_float_rulaj_pana%3Ato%5D=250000&currency=EUR&search%5Bfilter_enum_petrol%5D%5B0%5D=petrol&search%5Bfilter_enum_gearbox%5D%5B0%5D=automatic",
+   "notes": [],
+   "error": null
+  },
+  {
+   "site": "publi24",
+   "name": "Publi24",
+   "url": "https://www.publi24.ro/anunturi/auto-moto/masini-second-hand/mazda/cx-5/?carfueltype=benzina&gearname=automata",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  },
+  {
+   "site": "autouncle_ro",
+   "name": "AutoUncle.ro",
+   "url": "https://www.autouncle.ro/ro/masini-second-hand/Mazda/CX-5",
+   "notes": [
+    "set years, price and km on the site"
+   ],
+   "error": null
+  }
+ ],
+ "errors": {},
+ "listings": [
+  {
+   "source": "kleinanzeigen",
+   "source_id": "3548907725",
+   "country": "DE",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/mazda-cx-5-sports-line-awd/3548907725-216-9140",
+   "title": "Mazda CX-5 Sports-Line AWD",
+   "model": "CX-5",
+   "price_eur": 11999,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": null,
+   "mileage_km": 45295,
+   "year": 2018,
+   "first_registration": "02/2018",
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": null,
+   "zip": "91555",
+   "city": "Feuchtwangen",
+   "distance_km": null,
+   "seller_type": null,
+   "seller_name": null,
+   "images": [
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/b7/b7d4a974-8ce6-417b-a4ea-f2636fcf8053?rule=$_59.AUTO"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 79,
+   "score_parts": [
+    "€4,871 below similar CX-5 cars in Germany (median €16,870) (+25)",
+    "~5,662 km per year (+14)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-29T16:49:54Z",
+   "last_seen": "2026-12-29T16:49:54Z",
+   "price_history": [
+    {
+     "at": "2026-12-29T16:49:54Z",
+     "price_eur": 11999
+    }
+   ]
+  },
+  {
+   "source": "kleinanzeigen",
+   "source_id": "3560529686",
+   "country": "DE",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/mazda-cx-5-2-5-skyactiv-g-automatik-allrad-sports-line/3560529686-216-5740",
+   "title": "Mazda CX-5 2,5 SKYACTIV-G Automatik Allrad Sports-Line",
+   "model": "CX-5",
+   "price_eur": 16850,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": null,
+   "mileage_km": 77260,
+   "year": 2017,
+   "first_registration": "01/2017",
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": null,
+   "zip": "83278",
+   "city": "Traunstein",
+   "distance_km": 84,
+   "seller_type": null,
+   "seller_name": null,
+   "images": [
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/d3/d384f739-bdd3-4bf1-97a8-050090d72e43?rule=$_59.AUTO"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 51,
+   "score_parts": [
+    "Too few similar cars in this search (same country) to compare the price",
+    "~8,584 km per year (+11)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-29T16:49:54Z",
+   "last_seen": "2026-12-29T16:49:54Z",
+   "price_history": [
+    {
+     "at": "2026-12-29T16:49:54Z",
+     "price_eur": 16850
+    }
+   ]
+  },
+  {
+   "source": "autovit",
+   "source_id": "7060975868",
+   "country": "RO",
+   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-g194-4x4-at-revolution-ID7HR8ny.html",
+   "title": "Mazda CX-5 G194 4x4 AT Revolution",
+   "model": "CX-5",
+   "price_eur": 14900,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": "in-market",
+   "mileage_km": 184000,
+   "year": 2017,
+   "first_registration": null,
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": 194,
+   "zip": null,
+   "city": "Cluj-Napoca, Cluj",
+   "distance_km": null,
+   "seller_type": "dealer",
+   "seller_name": "PROMOTORS CLUJ",
+   "images": [
+    "https://ireland.apollo.olxcdn.com/v1/files/evkt1ezhqo13-AUTOVITRO/image;s=640x480"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 50,
+   "score_parts": [
+    "Too few similar cars in this search (same country) to compare the price",
+    "Site rates it “in market” (+5)",
+    "Dealer: sold with a legal warranty (+5)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-29T16:49:54Z",
+   "last_seen": "2026-12-29T16:49:54Z",
+   "price_history": [
+    {
+     "at": "2026-12-29T16:49:54Z",
+     "price_eur": 14900
+    }
+   ]
+  },
+  {
+   "source": "kleinanzeigen",
+   "source_id": "3596326299",
+   "country": "DE",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/mazda-cx-5-sports-line-awd-1-hand-shz-temp-head-up-/3596326299-216-17510",
+   "title": "Mazda CX-5 Sports-Line AWD *1.HAND/SHZ/TEMP./HEAD-UP*",
+   "model": "CX-5",
+   "price_eur": 16890,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": null,
+   "mileage_km": 113000,
+   "year": 2018,
+   "first_registration": "04/2018",
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": null,
+   "zip": "84030",
+   "city": "Ergolding",
+   "distance_km": 63,
+   "seller_type": null,
+   "seller_name": null,
+   "images": [
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/9e/9ecbf510-a320-4b74-a420-b9840cd9dae0?rule=$_59.AUTO"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 45,
+   "score_parts": [
+    "€116 above similar CX-5 cars in Germany (median €16,774) (-1)",
+    "~14,125 km per year (+6)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-29T16:49:54Z",
+   "last_seen": "2026-12-29T16:49:54Z",
+   "price_history": [
+    {
+     "at": "2026-12-29T16:49:54Z",
+     "price_eur": 16890
+    }
+   ]
+  },
+  {
+   "source": "kleinanzeigen",
+   "source_id": "3548184810",
+   "country": "DE",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/mazda-cx-5-kangei-2wd-hud-360-kamera-/3548184810-216-20462",
+   "title": "Mazda CX-5 Kangei 2WD,HUD,360 Kamera,",
+   "model": "CX-5",
+   "price_eur": 16699,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": null,
+   "mileage_km": 136000,
+   "year": 2019,
+   "first_registration": "03/2019",
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": null,
+   "zip": "85356",
+   "city": "Freising",
+   "distance_km": 31,
+   "seller_type": null,
+   "seller_name": null,
+   "images": [
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/55/55c957ca-a548-4f0c-82e6-9f884af3600d?rule=$_59.AUTO"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 42,
+   "score_parts": [
+    "€191 below similar CX-5 cars in Germany (median €16,890) (+1)",
+    "~19,429 km per year (+1)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-29T16:49:54Z",
+   "last_seen": "2026-12-29T16:49:54Z",
+   "price_history": [
+    {
+     "at": "2026-12-29T16:49:54Z",
+     "price_eur": 16699
+    }
+   ]
+  },
+  {
+   "source": "kleinanzeigen",
+   "source_id": "3606435559",
+   "country": "DE",
+   "url": "https://www.kleinanzeigen.de/s-anzeige/mazda-cx-5-sports-line-360-kamera-head-up-bose-/3606435559-216-17510",
+   "title": "Mazda CX-5 Sports-Line *360-KAMERA/HEAD-UP/BOSE*",
+   "model": "CX-5",
+   "price_eur": 16890,
+   "listed_price": null,
+   "listed_currency": null,
+   "old_price_eur": null,
+   "negotiable": false,
+   "price_label": null,
+   "mileage_km": 158000,
+   "year": 2019,
+   "first_registration": "10/2019",
+   "fuel": "petrol",
+   "gearbox": "automatic",
+   "power_hp": null,
+   "zip": "84030",
+   "city": "Ergolding",
+   "distance_km": 63,
+   "seller_type": null,
+   "seller_name": null,
+   "images": [
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/76/76c9a3a4-9897-4948-a039-7c73aa876a5b?rule=$_59.AUTO"
+   ],
+   "summary": null,
+   "vin": null,
+   "registered": null,
+   "also_on": [],
+   "score": 36,
+   "score_parts": [
+    "€191 above similar CX-5 cars in Germany (median €16,699) (-1)",
+    "~22,571 km per year (-3)"
+   ],
+   "flags": [],
+   "first_seen": "2026-12-29T16:49:54Z",
+   "last_seen": "2026-12-29T16:49:54Z",
+   "price_history": [
+    {
+     "at": "2026-12-29T16:49:54Z",
+     "price_eur": 16890
+    }
+   ]
+  }
+ ]
+}
