@@ -569,6 +569,7 @@ function openSettings(reason) {
   f.token.value = s.token || "";
   $("#settings-reason").hidden = !reason;
   $("#settings-reason").textContent = reason || "";
+  $("#settings").returnValue = ""; // closing with Esc must not count as Save
   $("#settings").showModal();
 }
 
@@ -577,6 +578,7 @@ function saveSettings() {
   const f = $("#settings-form").elements;
   state.settings = { repo: f.repo.value.trim(), token: f.token.value.trim() };
   store.set("settings", state.settings);
+  navigator.storage?.persist?.(); // ask the browser not to clear it when space runs low
 }
 
 // ---------- boot
@@ -635,6 +637,7 @@ async function main() {
   $("#open-shortlist").addEventListener("click", openShortlist);
   $("#open-settings").addEventListener("click", () => openSettings());
   $("#settings").addEventListener("close", saveSettings);
+  $("#settings-cancel").addEventListener("click", () => $("#settings").close());
   window.addEventListener("hashchange", route);
   route();
 }
