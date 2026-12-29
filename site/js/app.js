@@ -338,7 +338,7 @@ function renderResults() {
     ]
       .filter(Boolean)
       .join(" · "),
-    countryComparison(all) ? el("span", { class: "compare" }, countryComparison(all)) : null,
+    countryComparison(all) ? el("span", { class: "compare" }, countryComparison(all)) : "",
   );
 
   $("#results-warnings").replaceChildren(
