@@ -133,8 +133,9 @@ def test_autovit_url(profile, cache):
     profile.fuel = ["petrol", "hybrid"]
     profile.gearbox = ["automatic"]
     link = Autovit(None, cache).link(profile)
-    assert urlsplit(link.url).path == "/autoturisme/mazda/cx-3"
+    assert urlsplit(link.url).path == "/autoturisme/mazda"
     assert query(link.url) == [
+        ("search[filter_enum_model][0]", "cx-3"),
         ("search[filter_float_year:from]", "2015"),
         ("search[filter_float_year:to]", "2017"),
         ("search[filter_float_mileage:to]", "160000"),
@@ -163,12 +164,12 @@ def test_autovit_city_and_radius(profile, cache):
     profile.ro_location = RoLocation(city="cluj-napoca", radius_km=60)
     site = Autovit(None, cache)
     link = site.link(profile)
-    assert urlsplit(link.url).path == "/autoturisme/mazda/cx-3/cluj-napoca"
+    assert urlsplit(link.url).path == "/autoturisme/mazda/cluj-napoca"
     assert ("search[dist]", "75") in query(link.url)  # rounded up to the nearest radius Autovit offers
     assert link.notes == ["radius 60 km not offered, using 75 km"]
 
 
-def test_autovit_several_models_go_in_the_query(profile, cache):
+def test_autovit_models_go_in_the_query(profile, cache):
     from carfinder.sites.autovit import Autovit
 
     profile.make, profile.model = "Audi", "A4"
@@ -221,7 +222,7 @@ def test_romanian_sites_use_catalog_slugs(profile, cache, tmp_path, monkeypatch)
     }]}))
     monkeypatch.setattr(catalog, "DEFAULT_PATH", path)
     profile.make, profile.model = "BMW", "320"
-    assert urlsplit(Autovit(None, cache).link(profile).url).path == "/autoturisme/bmw/seria-3"
+    assert ("search[filter_enum_model][0]", "seria-3") in query(Autovit(None, cache).link(profile).url)
     assert ("search[filter_enum_model][0]", "3-as-sorozat") in query(Olx(None, cache).link(profile).url)
 
     # A model the site doesn't list is an error, not a silent search of every BMW.

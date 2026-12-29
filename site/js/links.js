@@ -206,12 +206,10 @@ export function autovit(q, catalogIds) {
   if (ids.error) return { error: ids.error };
   const city = q.ro_location?.city || null;
   const models = modelList(ids);
-  // One model goes in the path; several (Audi A4 Limuzina + Avant + ...) go in the query.
-  const path = ["https://www.autovit.ro/autoturisme", ids.make_slug, models.length === 1 ? models[0] : null, city]
-    .filter(Boolean)
-    .join("/");
+  const path = ["https://www.autovit.ro/autoturisme", ids.make_slug, city].filter(Boolean).join("/");
   const params = new URLSearchParams();
-  if (models.length > 1) models.forEach((m, i) => params.append(`search[filter_enum_model][${i}]`, m));
+  // In the path, Autovit ignores one-letter slugs (Mercedes "c", "e") and drops the city with them.
+  models.forEach((m, i) => params.append(`search[filter_enum_model][${i}]`, m));
   const notes = [];
   if (city) {
     const [radius, note] = snapRadius(q.ro_location.radius_km, AUTOVIT_RADII);

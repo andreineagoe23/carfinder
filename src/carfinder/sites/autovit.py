@@ -81,11 +81,10 @@ class Autovit(Site):
     def _url(self, profile: SearchProfile, ids: dict[str, str], with_price: bool) -> str:
         city = profile.ro_location.city
         models = [m for m in ids["model_slug"].split(",") if m]
-        # One model goes in the path; several (Audi A4 Limuzina + Avant + ...) go in the query.
-        path = "/".join(p for p in (SEARCH_URL, ids["make_slug"], models[0] if len(models) == 1 else "", city) if p)
-        params: list[tuple[str, str]] = []
-        if len(models) > 1:
-            params += [(f"search[filter_enum_model][{i}]", m) for i, m in enumerate(models)]
+        path = "/".join(p for p in (SEARCH_URL, ids["make_slug"], city) if p)
+        # Models go in the query: in the path, Autovit ignores one-letter slugs (Mercedes "c", "e")
+        # and drops the city with them.
+        params = [(f"search[filter_enum_model][{i}]", m) for i, m in enumerate(models)]
         if city:
             params.append(("search[dist]", str(snap_radius(profile.ro_location.radius_km, RADII)[0])))
         ranges = [("year", profile.year), ("mileage", profile.mileage_km)]
