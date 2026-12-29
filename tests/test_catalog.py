@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from carfinder.catalog import add_ro_slugs, match_model, ro_slugs
+from carfinder.catalog import add_ro_slugs, match_model, names_other_model, ro_slugs
 
 AUTOVIT_BMW = {"Seria 3": "seria-3", "M3": "bmw-m3", "X5": "x5", "X5 M": "bmw-x5m"}
 MERCEDES = {"A 180": "a-180", "A 200": "a-200", "B 180": "b-180", "C": "c", "E Class": "e-class", "CLA 200": "cla-200"}
@@ -52,3 +52,35 @@ def test_add_ro_slugs_and_lookup(tmp_path):
     with pytest.raises(LookupError, match="Trabant isn't listed"):
         ro_slugs("Trabant", "601", "autovit", path)
     assert ro_slugs("BMW", "320", "olx_ro", path) is None  # no OLX slugs yet: caller guesses
+
+
+@pytest.mark.parametrize(
+    ("make", "model", "title", "other"),
+    [
+        ("BMW", "320", "BMW Seria 3 318d Aut. Advantage", True),
+        ("BMW", "320", "BMW 318d Gran Turismo (F34)", True),
+        ("BMW", "320", "Bmw 320d LCI Euro 6 2017 190hp", False),
+        ("BMW", "320", "BMW 320xd", False),
+        ("BMW", "320", "BMW 318d / 320d la alegere", False),  # names the wanted one too
+        ("BMW", "320", "Bmw facelift, foarte intretinut", False),  # names none
+        ("BMW", "320", "BMW Seria 3, 340 CP", False),  # power
+        ("BMW", "320", "BMW Seria 3 325.000 km", False),  # mileage
+        ("BMW", "320 Gran Turismo", "BMW 318 GT", True),
+        ("BMW", "3er Reihe", "BMW 318d", False),  # the whole series was asked for
+        ("BMW", None, "BMW 318d", False),
+        ("Mercedes-Benz", "C 220", "Mercedes-Benz C 200 d", True),
+        ("Mercedes-Benz", "C 220", "Mercedes C200 AMG Line", True),
+        ("Mercedes-Benz", "C 220", "Mercedes-Benz C-Class C220d 170 CP", False),
+        ("Mercedes-Benz", "S 350", "Mercedes S Class W280", False),  # chassis-style code
+        ("Mercedes-Benz", "E 220", "Mercedes E63 AMG", True),
+        ("Mercedes-Benz", "E 220", "Mercedes E Class Euro 55", False),
+        ("Mazda", "CX-3", "Mazda CX-3 150 Cai", False),
+    ],
+)
+@pytest.mark.parametrize("site", ["autovit", "olx_ro"])
+def test_names_other_model(make, model, title, other, site):
+    assert names_other_model(title, make, model, site) is other
+
+
+def test_names_other_model_only_where_the_site_lumps_them():
+    assert not names_other_model("BMW 318d", "BMW", "320", "autoscout24")

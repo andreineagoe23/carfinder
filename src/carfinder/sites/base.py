@@ -13,6 +13,7 @@ from typing import ClassVar
 import httpx
 
 from carfinder.cache import Cache
+from carfinder.catalog import names_other_model
 from carfinder.models import Listing, Range, SearchLink, SearchProfile
 
 # Seconds to wait between result pages of the same site; keeps us a polite, human-paced client.
@@ -133,4 +134,5 @@ def matches(profile: SearchProfile, listing: Listing) -> bool:
         and profile.year.contains(listing.year)
         and (not profile.fuel or listing.fuel is None or listing.fuel in profile.fuel)
         and (not profile.gearbox or listing.gearbox is None or listing.gearbox in profile.gearbox)
+        and not names_other_model(listing.title, profile.make, profile.model, listing.source)
     )

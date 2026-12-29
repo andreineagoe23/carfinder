@@ -34,6 +34,10 @@ What the Romanian side does:
   catalog stores each site's slugs, so a search never falls back to a guessed slug, which
   those sites silently ignore and answer with every car of the make. A model a site
   doesn't list shows as an error on that site instead.
+- **Right engine too.** Those sites only filter BMW and most Mercedes by series, so a search
+  for a "320" also returns every 318d. Ads whose title names another model number are
+  dropped; ads that name none ("BMW Seria 3 facelift") stay. The links to the sites still
+  open the whole series.
 - **Autovit:** damaged cars are left out, as on AutoScout24. Cards show Autovit's own
   price verdict (below / at / above market), price drops, up to five photos, the dealer's
   name and the short description.

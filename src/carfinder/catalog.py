@@ -201,6 +201,38 @@ def ro_slugs(make: str, model: str | None, site: str, path: Path | None = None) 
     return {"make_slug": entry[site], "model_slug": found[site]}
 
 
+# "320", "318 Gran Turismo", "C 220", "E 63 AMG": optional class letters, then the number.
+MODEL_NUMBER = re.compile(r"(?:([A-Z]{1,3}) )?(\d{2,3})\b")
+# What makes a number in a title something other than a model: "190 CP", "220.000 km", "200k".
+NOT_A_MODEL = r"(?![.,\s]?000)(?!\s?(?:cp|hp|ps|kw|cai|nm|km|k|mii|eur|euro|lei|ron)\b)(?!\s?€)"
+
+
+def names_other_model(title: str, make: str, model: str | None, site: str, path: Path | None = None) -> bool:
+    """True when a title names a sibling the site can't tell apart from `model`.
+
+    Autovit and OLX only filter BMW and most Mercedes by series, so a search for "320" also
+    brings "318d" ads. A title that names no number ("BMW Seria 3 facelift") gets the benefit
+    of the doubt, as does one that names the wanted model among others.
+    """
+    entry = find_make(make, path)
+    wanted = MODEL_NUMBER.match(model or "")
+    found = next((m for m in entry["models"] if m["name"] == model), None) if entry else None
+    if not wanted or not found or not found.get(site):
+        return False
+    letters, number = wanted.groups()
+    siblings = {
+        m[2] for x in entry["models"] if x.get(site) == found[site] and (m := MODEL_NUMBER.match(x["name"]))
+    }
+    # Glued letters must be the class ("C220"), so chassis codes ("W220") don't count.
+    prefix = rf"(?:{letters}[\s-]?)?" if letters else ""
+    named = set(re.findall(rf"(?<![a-z0-9])(?<!\d[.,]){prefix}(\d{{3}})(?!\d){NOT_A_MODEL}", title, re.IGNORECASE))
+    if letters:  # two digits only next to the class or AMG: "E 63", "63 AMG", not "Euro 55"
+        named |= set(re.findall(rf"\b{letters}[\s-]?(\d\d)(?![\d.,])", title, re.IGNORECASE))
+        named |= set(re.findall(r"\b(\d\d)\s?AMG\b", title, re.IGNORECASE))
+    named &= siblings
+    return bool(named) and number not in named
+
+
 def compact(text: str) -> str:
     """Lowercase letters and digits only: "CX-3" and "cx3" both become "cx3"."""
     return "".join(words(text))
