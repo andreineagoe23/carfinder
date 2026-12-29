@@ -72,8 +72,9 @@
               <label class="region-toggle"><input type="checkbox" name="country" value="DE" /> 🇩🇪 Germany</label>
               <div class="region-body">
                 <div class="row">
-                  <label>Near zip
-                    <input name="zip" inputmode="numeric" pattern="\d{5}" maxlength="5" />
+                  <label>Near city or zip
+                    <input name="zip" list="de-cities" maxlength="60" autocomplete="off" placeholder="München or 80331" />
+                    <datalist id="de-cities"></datalist>
                   </label>
                   <label>Radius
                     <select name="radius">
@@ -186,7 +187,7 @@
               Autovit and OLX (🇷🇴) and brings the matches back here, scored and de-duplicated. Takes about a minute.</li>
             <li>mobile.de, Publi24 and AutoUncle can't be read automatically, so use their links above.</li>
             <li>Romanian cars are compared only with other Romanian cars, German with German: prices differ between
-              the two markets. Searching only Romania? Untick Germany and the zip isn't needed.</li>
+              the two markets. Searching only Romania? Untick Germany and no German city is needed.</li>
             <li>Tap <b>☆</b> on cars you like to add them to your <b>Shortlist</b>, then send the list — with photos and a
               viewing checklist — over WhatsApp to whoever goes to see them.</li>
             <li>Run the same search again later and cars that appeared since get a <span class="badge new">NEW</span> badge.</li>

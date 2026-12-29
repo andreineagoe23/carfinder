@@ -56,6 +56,14 @@ def test_mobile_de_without_coordinates_still_links(profile, cache):
     assert any("set the location" in n for n in link.notes)
 
 
+def test_mobile_de_ignores_mixed_up_coordinates(profile, cache):
+    # What the lookup service really answers for 50667 Köln.
+    bad = {"places": [{"place name": "Köln", "longitude": "50.9384", "latitude": "05315"}]}
+    link = MobileDe(fake_client({**MOBILE_ROUTES, "/de/93339": bad}), cache).link(profile)
+    assert not any(k == "ll" for k, _ in query(link.url))
+    assert any("set the location" in n for n in link.notes)
+
+
 def test_mobile_de_caches_lookups(profile, cache):
     MobileDe(fake_client(MOBILE_ROUTES), cache).link(profile)
     offline = MobileDe(fake_client({}), cache)

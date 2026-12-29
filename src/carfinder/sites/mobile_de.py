@@ -54,6 +54,9 @@ class MobileDe(Site):
         except (httpx.HTTPError, LookupError):
             return {}
         lat_lng, name = found.split("|", 1)
+        lat, lng = map(float, lat_lng.split(","))
+        if country == "de" and not (47 < lat < 55.2 and 5.5 < lng < 15.5):
+            return {}  # the service mixes up some columns: "05315,50.9384" for Köln
         return {"lat_lng": lat_lng, "place": name}
 
     def _geocode(self, country: str, zip_code: str) -> str:

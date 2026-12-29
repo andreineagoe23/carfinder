@@ -19,10 +19,10 @@ de-duplicated across sites and flagged for anything suspicious.
 
 Pick **Germany**, **Romania** or both:
 
-- **Germany:** search around a zip code.
+- **Germany:** search around a city (100 to pick from) or any zip code.
 - **Romania:** search the whole country, or around one of the 41 county-seat cities
   with a radius. The city and radius apply on Autovit and OLX; on Publi24 and AutoUncle
-  you pick the city yourself. A Romania-only search needs no German zip.
+  you pick the city yourself. A Romania-only search needs no German city.
 
 Prices in lei are converted to euros at the day's ECB rate, and the card also shows the
 listed amount.

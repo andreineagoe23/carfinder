@@ -274,6 +274,6 @@ export function buildLinks(q, { mobileIds, kaLocationId, place, roIds = {} } = {
     .map((site) => ({
       site,
       ...SITES[site],
-      ...(SITES[site].country === "DE" && !q.location ? { error: "set a German zip code to search here" } : builders[site]()),
+      ...(SITES[site].country === "DE" && !q.location ? { error: "set a German city or zip to search here" } : builders[site]()),
     }));
 }

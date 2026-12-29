@@ -125,7 +125,7 @@ test("Romanian sites use catalog slugs, models go in the query", () => {
 test("Romania-only search needs no German zip", () => {
   const links = buildLinks({ ...query, location: null, sites: ["autoscout24", "autovit", "olx_ro"] });
   const bySite = Object.fromEntries(links.map((l) => [l.site, l]));
-  assert.match(bySite.autoscout24.error, /German zip/);
+  assert.match(bySite.autoscout24.error, /German city or zip/);
   assert.ok(bySite.autovit.url && bySite.olx_ro.url);
 });
 

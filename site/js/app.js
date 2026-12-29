@@ -2,6 +2,7 @@ import { card } from "./cards.js";
 import { $, FLAGS, copyText, el, euro, median, store, timeAgo } from "./dom.js";
 import { GitHub, GitHubError, repoFromLocation } from "./github.js";
 import { COUNTRIES, SITES, buildLinks } from "./links.js";
+import { inGermany, resolveZip } from "./places.js";
 import { checklist, keyOf, readShared, shareLink, shortlist, whatsappText } from "./shortlist.js";
 
 const DEFAULT_QUERY = {
@@ -26,9 +27,10 @@ const form = $("#search-form");
 
 const state = {
   catalog: { makes: [] },
+  deCities: [],
   settings: { repo: "", token: "", ...store.get("settings", {}) },
   kaLocations: { ...KNOWN_KA_LOCATIONS, ...store.get("kaLocations", {}) },
-  places: Object.fromEntries(Object.entries(store.get("places", {})).filter(([, p]) => p)),
+  places: Object.fromEntries(Object.entries(store.get("places", {})).filter(([, p]) => p && inGermany(p.latLng))),
   result: null,
   shared: null, // shortlist opened from someone's #list= link
   view: "intro", // intro | results | shortlist
@@ -52,6 +54,11 @@ function fillModels(selected) {
     ...models.map((m) => el("option", { value: m.name }, m.name)),
   );
   form.model.value = selected && models.some((m) => m.name === selected) ? selected : "";
+}
+
+function fillDeCities(cities) {
+  state.deCities = cities;
+  $("#de-cities").replaceChildren(...cities.map((c) => el("option", { value: c.name })));
 }
 
 function fillCities(cities) {
@@ -87,6 +94,8 @@ function numberOrNull(input) {
 function readForm() {
   const f = form.elements;
   const countries = checked("country");
+  const place = f.zip.value.trim();
+  const zip = resolveZip(place, state.deCities);
   const q = {
     name: `${f.make.value} ${f.model.value || "(all models)"}`,
     make: f.make.value,
@@ -96,10 +105,11 @@ function readForm() {
     price_eur: { min: numberOrNull(f.price_min), max: numberOrNull(f.price_max) },
     fuel: checked("fuel"),
     gearbox: checked("gearbox"),
-    // The German zip only matters with Germany ticked; a Romania-only search needs none.
+    // Searches run on the zip; a city stands for its central one. It only matters with Germany
+    // ticked. Unknown text is kept as is, for validate() to complain about.
     location:
-      countries.includes("DE") || /^\d{5}$/.test(f.zip.value.trim())
-        ? { zip: f.zip.value.trim(), country: "DE", radius_km: Number(f.radius.value) }
+      countries.includes("DE") || zip
+        ? { zip: zip || place, country: "DE", radius_km: Number(f.radius.value) }
         : null,
     ro_location: { city: f.ro_city.value || null, radius_km: Number(f.ro_radius.value) },
     sites: checked("site").filter((site) => countries.includes(SITES[site].country)),
@@ -124,7 +134,8 @@ function writeForm(q) {
   f.price_min.value = q.price_eur?.min ?? "";
   f.price_max.value = q.price_eur?.max ?? "";
   f.km_max.value = q.mileage_km?.max ?? "";
-  f.zip.value = q.location?.zip ?? "";
+  const zip = q.location?.zip ?? "";
+  f.zip.value = state.deCities.find((c) => c.zip === zip)?.name ?? zip;
   f.radius.value = String(q.location?.radius_km ?? 200);
   f.ro_city.value = q.ro_location?.city || "";
   f.ro_radius.value = String(q.ro_location?.radius_km ?? 100);
@@ -154,7 +165,7 @@ function validate(q) {
   if (!q.make) return "Pick a make.";
   const countries = checked("country");
   if (!countries.length) return "Pick Germany, Romania or both.";
-  if (countries.includes("DE") && !/^\d{5}$/.test(q.location.zip)) return "Zip must be a 5-digit German postcode.";
+  if (countries.includes("DE") && !/^\d{5}$/.test(q.location.zip)) return "Pick a German city from the list, or type a 5-digit zip.";
   for (const [label, range] of [["Year", q.year], ["Price", q.price_eur]]) {
     if (range.min != null && range.max != null && range.min > range.max) return `${label}: “from” is above “to”.`;
   }
@@ -212,13 +223,15 @@ function flatKeys(obj, out = {}) {
 /** Coordinates for a German zip (mobile.de searches by coordinates). Cached; re-renders links when found. */
 function placeFor(zip) {
   if (!/^\d{5}$/.test(zip)) return null;
+  const city = state.deCities.find((c) => c.zip === zip);
+  if (city) return { latLng: city.ll, name: city.name };
   if (zip in state.places) return state.places[zip];
   state.places[zip] = null; // lookup in flight
   fetch(`https://api.zippopotam.us/de/${zip}`)
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       const p = data?.places?.[0];
-      if (!p) return;
+      if (!p || !inGermany(`${p.latitude},${p.longitude}`)) return;
       state.places[zip] = { latLng: `${p.latitude},${p.longitude}`, name: [p["place name"], p.state].filter(Boolean).join(", ") };
       store.set("places", state.places);
       renderLinks();
@@ -229,6 +242,7 @@ function placeFor(zip) {
 
 function renderLinks() {
   const q = readForm();
+  if (q.location && !/^\d{5}$/.test(q.location.zip)) q.location = null; // still typing
   const links = q.sites.length
     ? buildLinks(q, {
         mobileIds: mobileIds(q),
@@ -611,13 +625,15 @@ async function route() {
 
 async function main() {
   fillSites();
-  const [catalog, cities] = await Promise.all([
+  const [catalog, cities, deCities] = await Promise.all([
     loadJson("data/catalog.json", { makes: [] }),
     loadJson("data/ro_cities.json", []),
+    loadJson("data/de_cities.json", []),
   ]);
   state.catalog = catalog;
   fillMakes();
   fillCities(cities);
+  fillDeCities(deCities);
   writeForm(store.get(FORM_KEY, DEFAULT_QUERY));
   updateShortlistCount();
 
