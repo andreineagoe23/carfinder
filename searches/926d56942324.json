@@ -56,7 +56,7 @@
   }
  },
  "created_at": "2026-12-29T16:49:54Z",
- "updated_at": "2026-12-31T22:42:26Z",
+ "updated_at": "2027-01-01T13:46:02Z",
  "requested_at": "2026-12-29T16:49:54Z",
  "links": [
   {
@@ -146,14 +146,14 @@
    "vin": null,
    "registered": null,
    "also_on": [],
-   "score": 79,
+   "score": 80,
    "score_parts": [
     "€4,871 below similar CX-5 cars in Germany (median €16,870) (+25)",
-    "~5,662 km per year (+14)"
+    "~5,033 km per year (+15)"
    ],
    "flags": [],
    "first_seen": "2026-12-29T16:49:54Z",
-   "last_seen": "2026-12-31T22:42:26Z",
+   "last_seen": "2027-01-01T13:46:02Z",
    "price_history": [
     {
      "at": "2026-12-29T16:49:54Z",
@@ -192,65 +192,18 @@
    "vin": null,
    "registered": null,
    "also_on": [],
-   "score": 51,
+   "score": 52,
    "score_parts": [
     "Too few similar cars in this search (same country) to compare the price",
-    "~8,584 km per year (+11)"
+    "~7,726 km per year (+12)"
    ],
    "flags": [],
    "first_seen": "2026-12-29T16:49:54Z",
-   "last_seen": "2026-12-31T22:42:26Z",
+   "last_seen": "2027-01-01T13:46:02Z",
    "price_history": [
     {
      "at": "2026-12-29T16:49:54Z",
      "price_eur": 16850
-    }
-   ]
-  },
-  {
-   "source": "autovit",
-   "source_id": "7060975868",
-   "country": "RO",
-   "url": "https://www.autovit.ro/autoturisme/anunt/mazda-cx-5-ver-g194-4x4-at-revolution-ID7HR8ny.html",
-   "title": "Mazda CX-5 G194 4x4 AT Revolution",
-   "model": "CX-5",
-   "price_eur": 14900,
-   "listed_price": null,
-   "listed_currency": null,
-   "old_price_eur": null,
-   "negotiable": false,
-   "price_label": "in-market",
-   "mileage_km": 184000,
-   "year": 2017,
-   "first_registration": null,
-   "fuel": "petrol",
-   "gearbox": "automatic",
-   "power_hp": 194,
-   "zip": null,
-   "city": "Cluj-Napoca, Cluj",
-   "distance_km": null,
-   "seller_type": "dealer",
-   "seller_name": "PROMOTORS CLUJ",
-   "images": [
-    "https://ireland.apollo.olxcdn.com/v1/files/evkt1ezhqo13-AUTOVITRO/image;s=640x480"
-   ],
-   "summary": null,
-   "vin": null,
-   "registered": null,
-   "also_on": [],
-   "score": 50,
-   "score_parts": [
-    "Too few similar cars in this search (same country) to compare the price",
-    "Site rates it “in market” (+5)",
-    "Dealer: sold with a legal warranty (+5)"
-   ],
-   "flags": [],
-   "first_seen": "2026-12-29T16:49:54Z",
-   "last_seen": "2026-12-31T22:42:26Z",
-   "price_history": [
-    {
-     "at": "2026-12-29T16:49:54Z",
-     "price_eur": 14900
     }
    ]
   },
@@ -285,14 +238,14 @@
    "vin": null,
    "registered": null,
    "also_on": [],
-   "score": 45,
+   "score": 47,
    "score_parts": [
     "€116 above similar CX-5 cars in Germany (median €16,774) (-1)",
-    "~14,125 km per year (+6)"
+    "~12,556 km per year (+7)"
    ],
    "flags": [],
    "first_seen": "2026-12-29T16:49:54Z",
-   "last_seen": "2026-12-31T22:42:26Z",
+   "last_seen": "2027-01-01T13:46:02Z",
    "price_history": [
     {
      "at": "2026-12-29T16:49:54Z",
@@ -331,14 +284,14 @@
    "vin": null,
    "registered": null,
    "also_on": [],
-   "score": 42,
+   "score": 44,
    "score_parts": [
     "€191 below similar CX-5 cars in Germany (median €16,890) (+1)",
-    "~19,429 km per year (+1)"
+    "~17,000 km per year (+3)"
    ],
    "flags": [],
    "first_seen": "2026-12-29T16:49:54Z",
-   "last_seen": "2026-12-31T22:42:26Z",
+   "last_seen": "2027-01-01T13:46:02Z",
    "price_history": [
     {
      "at": "2026-12-29T16:49:54Z",
@@ -377,14 +330,13 @@
    "vin": null,
    "registered": null,
    "also_on": [],
-   "score": 36,
+   "score": 39,
    "score_parts": [
-    "€191 above similar CX-5 cars in Germany (median €16,699) (-1)",
-    "~22,571 km per year (-3)"
+    "€191 above similar CX-5 cars in Germany (median €16,699) (-1)"
    ],
    "flags": [],
    "first_seen": "2026-12-29T16:49:54Z",
-   "last_seen": "2026-12-31T22:42:26Z",
+   "last_seen": "2027-01-01T13:46:02Z",
    "price_history": [
     {
      "at": "2026-12-29T16:49:54Z",
